@@ -208,7 +208,7 @@ Never copy a high-revenue paywall blindly. Stringers pairs real-device captured 
 With only `npx skills add komako-workshop/stringers`, your agent already gets **live read-only trial queries** (15 tools) against the 520k-app database (`POST /mcp/trial/call`). Unlock all **20 live data tools** (batch review pain-point mining, 4-platform live ad checks, competitor comparison, DuckDB SQL, and shareable web boards) and high daily quota in 30 seconds:
 
 1. Claim your free `STRINGERS_API_KEY` (`wt_...`) at **[stringers.io/en/start.html#key](https://stringers.io/en/start.html#key)** (Google or phone, no card required).
-2. Click **"Send to AI"** (or paste the `wt_` key to your AI) — your agent saves it to `~/.config/stringers/key` (`chmod 600`) and unlocks full data immediately with zero client restarts.
+2. Save it locally in your own terminal to `~/.config/stringers/key` (`chmod 600`, or `export STRINGERS_API_KEY=...` — never paste raw keys into chat); your agent picks it up immediately with zero client restarts.
 
 ### Free Browser Tools & Guides (100% Client-Side, Zero Login)
 

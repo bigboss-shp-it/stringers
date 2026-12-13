@@ -208,7 +208,7 @@ AI 写代码已经足够快，它真正缺的是**真实移动端的审美品味
 只装 Skill 即可**免登录实时试查**（15 个工具）52 万 App 真实库（`POST /mcp/trial/call`）。30 秒免费领取 `STRINGERS_API_KEY` 可解锁全部 **20 个数据工具**（批量挖 1–2 星评论痛点、四平台实时广告核查、多竞品对比、只读 DuckDB SQL、一键发布可分享清单板）与高额每日调用量：
 
 1. 打开 **[stringers.io/start.html#key](https://stringers.io/start.html#key)** 免费登录领取 `wt_` 开头的 `STRINGERS_API_KEY`（手机号验证码或 Google 账号，免绑卡）。
-2. 点「发给 AI 一键配好」（或直接把 Key 粘贴给你的 AI），它会自动写入 `~/.config/stringers/key`（`chmod 600`），立刻生效、无需重启客户端。
+2. 在自己本地终端写入 `~/.config/stringers/key`（`chmod 600`，或 `export STRINGERS_API_KEY=...`，切勿将明文 Key 粘贴到聊天框）；Skill 立即自动生效、无需重启客户端。
 
 ### 免费浏览器在线工具与指南（纯本地运行，免登录）
 
