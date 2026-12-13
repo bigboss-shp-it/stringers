@@ -4,7 +4,7 @@ Use this track when the user asks about profitable app niches, early-bird apps, 
 
 ## How to query (works with OR without an API key)
 
-1. **If `STRINGERS_API_KEY` is configured (recommended — full 20 tools, high daily quota, no restart needed):**
+1. **If `STRINGERS_API_KEY` is configured (recommended — full 24 tools, high daily quota, no restart needed):**
    Read the key from the `STRINGERS_API_KEY` environment variable or `~/.config/stringers/key` (fallback: `STRINGER_KEY` or `~/.config/stringer/key`), and call `POST https://stringers.io/mcp/call` with a Bearer header:
    ```bash
    KEY="${STRINGERS_API_KEY:-$(cat ~/.config/stringers/key 2>/dev/null || cat ~/.config/stringer/key 2>/dev/null)}"
@@ -14,13 +14,13 @@ Use this track when the user asks about profitable app niches, early-bird apps, 
      -d '{"tool":"search_apps","args":{"query":"<keyword or niche>","limit":10}}'
    ```
    Never log or commit the raw key. If the user pastes a `STRINGERS_API_KEY` (`wt_...`) to configure, save it to `~/.config/stringers/key` with `chmod 600` and verify with one quick `list_waves` call.
-2. **If `STRINGERS_API_KEY` is not configured yet — use the zero-login live trial (15 read-only tools against the real 520k-app database):**
+2. **If `STRINGERS_API_KEY` is not configured yet — use the zero-login live trial (19 read-only tools against the real 520k-app database & 20-researcher notebook lab):**
    ```bash
    curl -sX POST https://stringers.io/mcp/trial/call \
      -H 'Content-Type: application/json' \
-     -d '{"tool":"search_apps","args":{"query":"<keyword or niche>","limit":5}}'
+     -d '{"tool":"ask_anything","args":{"pattern":"2.5.19|RPD|paywall"}}'
    ```
-   - **15 live read-only tools work immediately with zero login**: `list_waves`, `get_wave`, `list_early_apps`, `search_apps`, `list_apps`, `get_app`, `feed`, `plays`, `search_flows`, `get_flow`, `search_ad_plays`, `get_ad_teardown`, `search_aso_patterns`, `get_aso_teardown`, `check_aso_keywords` (capped at `limit <= 10`, local DB only).
+   - **19 live read-only tools work immediately with zero login**: `ask_anything`, `list_waves`, `get_wave`, `list_early_apps`, `search_apps`, `list_apps`, `get_app`, `feed`, `plays`, `search_flows`, `get_flow`, `search_ad_plays`, `get_ad_teardown`, `search_aso_patterns`, `get_aso_teardown`, `check_aso_keywords`, `search_styles`, `search_motions`, `search_preflight` (local DB only).
    - **When hitting a wall (HTTP 401 / 403 / 429)**: do **not** retry blindly. Immediately give the user the direct API Key link so they can claim a free `STRINGERS_API_KEY` in 30 seconds and paste the `wt_` key back for you to save to `~/.config/stringers/key` (`chmod 600`):
      - Chinese: `https://stringers.io/start.html#key`
      - English: `https://stringers.io/en/start.html#key`
@@ -37,8 +37,17 @@ A commercial intelligence library focused on mobile apps, made of five complemen
 3. **App database (`search_apps` / `list_apps` / `get_app` / `get_reviews` / `query_sql`)**: monthly revenue, downloads, growth, ratings, same-developer portfolios, 12.41M real reviews, and 4-platform (Meta / Google / TikTok / Apple) ad creatives for ~520k apps; high-interest apps also carry a deep investigation write-up.
 4. **Market feed (`feed`)**: small apps whose numbers suddenly moved each day, with a root-cause investigation. Use it to catch the latest changes or compile a daily briefing.
 5. **Playbooks (`plays`)**: acquisition, cold-start, and monetization moves distilled from many real breakout cases (with steps, positive and negative examples); `case_q` searches the evidence cases directly by acquisition tactic.
+6. **Specialist Research Lab (`ask_anything`)**: code-agent style `list / grep / read` over 20 specialist researcher Markdown notebooks (`experts/<domain>/*.md`, 84+ cross-verified empirical notes backed by AppDB + RevenueCat/Superwall/Apple docs + X/Reddit/TikTok/Meta Ads) plus 52 growth playbooks (`plays/*.md`).
+   - **8 horizontal mechanism domains**: `paywall`, `tiktok-growth`, `paid-ads-creative`, `onboarding-referral`, `aso-organic`, `community-seo-coldstart`, `niche-localization-geo`, `overseas-ops`.
+   - **12 vertical niche domains**: `ai-companion`, `screen-time-habits`, `fitness-diet-health`, `web-mac-indie`, `identify-offline-utility`, `pet-couple-family-women`, `ai-photo-video-cleaner`, `scanner-pdf-notes-voice`, `language-edu-study`, `finance-budget-trading`, `sleep-meditation-faith`, `tarot-astro-fortune`.
 
 ## Tool list
+
+- `ask_anything` (trial OK): code-agent filesystem search (`list` / `grep` / `read`) over the 20 specialist researcher notebooks + 52 playbooks.
+  - `action="list"` (optional `scope="paywall"` or `"plays"`): list directory map and note titles.
+  - `pattern="2.5.19|RPD|paywall"` (2–4 short keywords or `|` regex — **never pass full sentences**; optional `scope`): grep across all notes with exact paths & line numbers.
+  - `path="experts/paywall/INDEX.md", start_line=1, end_line=110`: read a targeted line slice (max 150 lines/call).
+  - Use `ask_anything` first for open-ended strategy, empirical benchmarks, contrarian laws, or overseas payment/compliance questions, then pair with live data tools (`search_apps` / `get_app` / `get_reviews` / `query_sql`) for specific app live numbers.
 
 - `publish_board` (API key): **required for recommendations, roundups, and daily briefings.** Packs the selected niches (`wave`), early birds (`early`), and apps (`app`) into an interactive web board (`https://stringers.io/appdb/#b/<id>`). Put the board link at the top of the reply, and link every app you call out to its detail page `https://stringers.io/appdb/#app/<key>`.
 - `research_app` (API key): the full research bundle for one app (revenue, low-star review text, multi-country charts, release notes, 4-platform ad creatives, existing write-ups) plus a "still needs web verification" checklist.
