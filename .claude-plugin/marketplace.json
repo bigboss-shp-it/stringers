@@ -1,6 +1,6 @@
 {
   "name": "stringers",
-  "description": "Free open-source AI Skill & MCP for indie mobile app builders: 300+ real iOS UI styles (DESIGN.md), 100 on-device 60fps SwiftUI & Expo motions, 166+ real-device onboarding & paywall flows (FLOW.md), 814 winning app promo video ads & 26 creative plays, 1,000 top-earning iOS storefronts & ASO teardowns (22 patterns), 520K+ app market intelligence MCP, and an offline App Store preflight scanner.",
+  "description": "Free open-source AI Skill & MCP for indie mobile app builders: 300+ real iOS UI styles (DESIGN.md), 100 on-device 60fps SwiftUI & Expo motions, 166+ real-device onboarding & paywall flows (FLOW.md), 814 winning app promo video ads & 26 creative plays, 1,000 top-earning iOS storefronts & ASO teardowns (22 patterns), 520K+ app market intelligence MCP, an offline App Store preflight scanner, and 743 tested open-source design Skills.",
   "owner": {
     "name": "komako-workshop"
   },
@@ -8,8 +8,8 @@
     {
       "name": "stringer",
       "source": "./",
-      "version": "0.17.0",
-      "description": "All-in-one free AI Skill & MCP for indie mobile app builders: 300+ real iOS UI styles (DESIGN.md), 100 on-device 60fps SwiftUI & Expo motions, 166+ real-device onboarding & paywall flows (FLOW.md), 814 winning app promo video ads & 26 creative plays, 1,000 top-earning iOS storefronts & ASO teardowns (22 conversion patterns), 520K+ App Store & Google Play revenue/review/ad intelligence MCP, and stringer-preflight offline App Store rejection scanner & PreToolUse hook."
+      "version": "0.18.0",
+      "description": "All-in-one free AI Skill & MCP for indie mobile app builders: 300+ real iOS UI styles (DESIGN.md), 100 on-device 60fps SwiftUI & Expo motions, 166+ real-device onboarding & paywall flows (FLOW.md), 814 winning app promo video ads & 26 creative plays, 1,000 top-earning iOS storefronts & ASO teardowns (22 conversion patterns), 520K+ App Store & Google Play revenue/review/ad intelligence MCP, stringer-preflight offline App Store rejection scanner & PreToolUse hook, and 743 tested open-source design Skills (UI, motion, video, slides, diagrams) with a ?pick= comparison board."
     }
   ]
 }
