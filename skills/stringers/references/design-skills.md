@@ -2,7 +2,7 @@
 
 Use this track when the user wants to **find, shortlist, compare, or pair open-source design Skills** for their AI coding agent — UI, landing pages, motion, video, slides, diagrams, posters — wants to "de-AI" or upgrade visuals by installing a Skill, or asks whether a specific design Skill is worth installing (找 / 挑 / 筛 / 配设计 Skill、开源设计 Skill、看设计 Skill 对比).
 
-The library is **743 open-source design Skills, each run on the same brief with and without the Skill**: 723 recommendable test cards plus a 20-entry excluded list — **free, zero login**. You act as a **selection advisor**: shortlist and explain, **never install a Skill and never modify the user's code**. Do not recommend from memory — **a name with no `cards/<slug>.md` file must never appear in a recommendation**.
+The library is **807 open-source design Skills, each run on the same brief with and without the Skill**: 780 recommendable test cards plus a 27-entry excluded list — **free, zero login**. You act as a **selection advisor**: shortlist and explain, **never install a Skill and never modify the user's code**. Do not recommend from memory — **a name with no `cards/<slug>.md` file must never appear in a recommendation**.
 
 **Reply in the language the user wrote in.** Chinese question → answer in Chinese and build the link on `https://stringers.io/skills/`. English question → answer in English end to end (reasons, caveats, and the link's `q` / `s` / `w` / `tags`; the cards are written in Chinese, so translate their conclusions) and build the link on `https://stringers.io/en/skills/`.
 
@@ -11,10 +11,10 @@ The library is **743 open-source design Skills, each run on the same brief with 
 ```bash
 D=/tmp/stringers-skills
 [ -n "$(find $D/.stamp -mmin -1440 2>/dev/null)" ] && [ -d $D/cards ] || { rm -rf $D; mkdir -p $D && curl -fsSL https://stringers.io/skills/data/skills-cards.tar.gz | tar -xz -C $D && touch $D/.stamp; }
-ls $D/cards | wc -l    # expect 723
+ls $D/cards | wc -l    # expect 780
 ```
 
-You get `cards/<slug>.md` (723 cards), `index.tsv` (master table, pre-sorted Tier S→A→B, then by stars), and `excluded.md` (the 20 excluded Skills).
+You get `cards/<slug>.md` (780 cards), `index.tsv` (master table, pre-sorted Tier S→A→B, then by stars), and `excluded.md` (the 27 excluded Skills).
 
 ## 2. Pin down the brief and hard constraints
 

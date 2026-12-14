@@ -151,7 +151,7 @@ class TestSkillRouting(unittest.TestCase):
 
     def test_description_triggers_the_design_skills_track(self):
         self.assertIn('Open-source Design Skills', self.desc)
-        self.assertIn('743 tested design skills', self.desc)
+        self.assertIn('807 tested design skills', self.desc)
         for trigger in ZH_TRIGGERS:
             self.assertIn(trigger, self.desc)
 

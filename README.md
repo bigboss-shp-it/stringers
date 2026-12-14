@@ -66,7 +66,7 @@ Coding agents already write code fast — what they lack is **real-device mobile
        ▼
   05 STORE & ASO       06 SHIP              07 GROW              + DESIGN SKILLS
 ┌──────────────┐    ┌──────────────┐    ┌──────────────┐    ┌──────────────┐
-│ 1,000 US iOS │    │   26-Rule    │    │ 814 Winning  │    │  743 Tested  │
+│ 1,000 US iOS │    │   26-Rule    │    │ 814 Winning  │    │  807 Tested  │
 │ Storefronts  │───▶│   Offline    │───▶│  Video Ads   │  + │ Open-Source  │
 │ 1290×2796 UI │    │  Preflight   │    │  + 26 Plays  │    │ Design Skills│
 └──────────────┘    └──────────────┘    └──────────────┘    └──────────────┘
@@ -85,7 +85,7 @@ Coding agents already write code fast — what they lack is **real-device mobile
 | **Winning Promo Videos** | 814 evergreen Meta video ads (60–865 days live, ≥ $10K/mo non-game apps) with frame-by-frame `.md` teardowns, raw `.mp4` & 26 creative plays | 100% free via Skill | [Study 814 Ads](https://stringers.io/en/ads/) |
 | **Store Listing & ASO** | 1,000 top-earning US non-game iOS storefronts across 24 categories: real 30-char Titles/Subtitles, 6.5"–6.9" screenshot galleries, `.md` teardowns, 22 conversion patterns, `?pick=` direction board & `1290×2796` rendering | 100% free via Skill | [Explore 1,000 Storefronts](https://stringers.io/en/aso/) |
 | **App Store Preflight** | Deterministic zero-dependency Python scanner (`stringer-preflight`): 26 rejection rules, `file:line` + Apple guideline + PreToolUse submit hook | 100% free & offline | [Preflight Docs](https://stringers.io/en/preflight/) |
-| **Open-Source Design Skills** | 743 open-source design Skills (UI, motion, video, slides, diagrams), each tested with vs. without the Skill on the same brief: 723 test cards, a 20-entry excluded list & an advisor `?pick=` comparison board with tailored reasons | 100% free via Skill | [Compare 743 Design Skills](https://stringers.io/en/skills/) |
+| **Open-Source Design Skills** | 807 open-source design Skills (UI, motion, video, slides, diagrams), each tested with vs. without the Skill on the same brief: 780 test cards, a 27-entry excluded list & an advisor `?pick=` comparison board with tailored reasons | 100% free via Skill | [Compare 807 Design Skills](https://stringers.io/en/skills/) |
 | **520k-App Market Intel** | Revenue, downloads, 7d velocity, 430+ niches, 300+ early birds, 12.4M reviews, 4-platform ads, DuckDB SQL & shareable boards | Zero-login live trial → free API Key | [Get Free API Key](https://stringers.io/en/start.html#key) |
 
 ---
@@ -353,7 +353,7 @@ This repository is the public access layer (docs, Claude Code plugin, Agent Skil
   - [`references/aso.md`](skills/stringers/references/aso.md) — 1,000 top-earning iOS storefronts, 22 conversion patterns & `1290×2796` screenshot rendering
   - [`references/market.md`](skills/stringers/references/market.md) — 520k-app market intelligence & zero-login trial
   - [`references/preflight.md`](skills/stringers/references/preflight.md) — App Store preflight, Review Notes & rejection appeals
-  - [`references/design-skills.md`](skills/stringers/references/design-skills.md) — 743 tested open-source design Skills & advisor `?pick=` comparison board
+  - [`references/design-skills.md`](skills/stringers/references/design-skills.md) — 807 tested open-source design Skills & advisor `?pick=` comparison board
 - [`cli/stringer-preflight`](cli/stringer-preflight) — offline App Store preflight scanner & hook; [`tests/test_preflight.py`](tests/test_preflight.py) regression suite (`python3 -m unittest discover -s tests -v`)
 - [`cli/stringer`](cli/stringer) — single-file market data CLI (`STRINGERS_API_KEY`)
 
