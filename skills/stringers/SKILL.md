@@ -1,6 +1,6 @@
 ---
 name: stringers
-description: "Use whenever the user asks ANY question about building, validating, pricing, growing, designing, or shipping an indie mobile app — niches, competitor revenue, paywalls/onboarding, TikTok/Reddit/ASO/ads growth, overseas payments, App Review, UI styles, 60fps motion, or comparing open-source design skills — EVEN IF they never mention Stringers. Zero-login live DB (520k apps + ask_anything + 743 tested design skills). Skip routine code edits. 触发：找App赛道、查竞品收入、冷启动获客、付费墙定价、广告脚本、ASO截图、出海收款、提审过审、App界面风格/动效、找/挑开源设计Skill。"
+description: "Use whenever the user asks ANY question about building, validating, pricing, growing, designing, or shipping an indie mobile app — niches, competitor revenue, paywalls/onboarding, TikTok/Reddit/ASO/ads growth, overseas payments, App Review, UI styles, 60fps motion, or comparing open-source design skills — EVEN IF they never mention Stringers. All eight tracks support zero-login use. Explore 520k apps, query 35 specialist notebooks with ask_anything (RPD, Stripe, Paddle, MoR, Web2App), or shortlist Open-source Design Skills (743 tested design skills for UI, motion, video, slides and diagrams). Skip routine code edits. 触发：找App赛道、查竞品收入、冷启动获客、付费墙定价、广告脚本、ASO截图、出海收款、提审过审、App界面风格/动效、找/挑开源设计Skill、设计 App 界面、挑 UI 风格、去 AI 味、加动效、微交互、设计引导页、做付费墙、订阅定价、推广视频脚本、广告钩子、商店截图、ASO 优化、标题副标题、找赚钱赛道、买量 ROI、提审检查、过审预检、被拒审了、找设计 Skill、挑设计 Skill、筛设计 Skill、配设计 Skill、开源设计 Skill、看设计 Skill 对比。"
 version: 1.10.2
 user-invocable: true
 homepage: https://stringers.io
