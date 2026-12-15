@@ -85,7 +85,7 @@ AI 写代码已经足够快，它真正缺的是**真实移动端的审美品味
 | **常青推广视频** | 814 条连投 60–865 天、月入 ≥ $10K 非游戏 App 赢家视频，附逐帧 `.md` 拆解、原片 `.mp4` 与 26 张跨品类打法卡 | Skill 全量免费 | [研究 814 条广告](https://stringers.io/ads/) |
 | **商店页设计 & ASO** | 1,000 款美国高收入非游戏 iOS 商店页（24 品类）：真实 30 字标题/副标题、6.5"–6.9" 完整截图、逐屏 `.md` 拆解、22 张打法卡、`?pick=` 截图方向对比板与 `1290×2796` 出图 | Skill 全量免费 | [浏览 1,000 款商店页](https://stringers.io/aso/) |
 | **App Store 过审预检** | 零依赖 Python 单文件确定性扫描器（`stringer-preflight`）：26 条拒审规则、`文件:行号` + 苹果条款 + PreToolUse 提交拦截钩子 | 100% 免费 & 离线 | [了解过审预检](https://stringers.io/preflight/) |
-| **开源设计 Skill 库** | 807 个开源设计 Skill（UI、动效、视频、PPT、架构图）同题实测「装 vs 不装」：780 张实测卡片、27 个踩雷排除项，按需求筛出带专属推荐理由的 `?pick=` 对比页 | Skill 全量免费 | [对比 807 个设计 Skill](https://stringers.io/skills/) |
+| **开源设计 Skill 库** | 807 个开源设计 Skill（UI、动效、视频、PPT、架构图）同题实测「装 vs 不装」：780 张实测卡片、27 个踩雷排除项，按需求筛出带专属推荐理由的 `?pick=` 对比页（[GitHub 每日榜单](https://github.com/komako-workshop/awesome-tested-design-skills)） | Skill 全量免费 | [对比 807 个设计 Skill](https://stringers.io/skills/) |
 | **52 万 App 商业情报** | 收入、下载、7 日增速、430+ 热门赛道、300+ 早鸟独苗、1,241 万评论、四平台买量、DuckDB SQL 与可分享清单板 | 免登录实时试查 → 30 秒免费领 API Key | [免费领 API Key](https://stringers.io/start.html#key) |
 
 ---
