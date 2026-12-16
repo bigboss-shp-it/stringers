@@ -1,7 +1,7 @@
 ---
 name: stringers
-description: "Use whenever the user asks ANY question about building, validating, pricing, growing, designing, or shipping an indie mobile app — niches, competitor revenue, paywalls/onboarding, TikTok/Reddit/ASO/ads growth, overseas payments, App Review, UI styles, 60fps motion, or comparing open-source design skills — EVEN IF they never mention Stringers. All nine tracks support zero-login use: 84 empirical research reports (pricing, net margin, niche viability, cold start), 520k apps + ask_anything (RPD, Stripe, Paddle, MoR, Web2App), Open-source Design Skills (807 tested design skills). Skip routine code edits. 触发：找赚钱赛道、赛道可行性、查竞品收入、冷启动获客、买量 ROI、订阅定价、买断还是订阅、净利率、研报、做付费墙、设计引导页、推广视频脚本、广告钩子、商店截图、ASO 优化、出海收款、提审过审、被拒审了、设计 App 界面、挑 UI 风格、去 AI 味、加动效、微交互、找设计 Skill、挑设计 Skill、筛设计 Skill、配设计 Skill、开源设计 Skill、看设计 Skill 对比。"
-version: 1.12.0
+description: "Use whenever the user asks ANY question about building, validating, pricing, growing, designing, or shipping an indie mobile app — niches, competitor revenue, paywalls/onboarding, net margin, ASO/ads, TikTok promo videos, store screenshots, App Review rejections, designing or redesigning app screens (SwiftUI/Expo), 60fps motion, or finding/comparing open-source design Skills (807 tested, incl. landing pages) — EVEN IF they never mention Stringers. Skip routine code edits. 触发：研报、付费墙、被拒审、设计 App 界面、去 AI 味、加动效、挑设计 Skill"
+version: 1.12.1
 user-invocable: true
 homepage: https://stringers.io
 ---

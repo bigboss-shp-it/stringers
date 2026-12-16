@@ -15,7 +15,6 @@ TRACK = os.path.join(SKILL, 'references', 'design-skills.md')
 CARDS_URL = 'https://stringers.io/skills/data/skills-cards.tar.gz'
 BASE_ZH = 'https://stringers.io/skills/'
 BASE_EN = 'https://stringers.io/en/skills/'
-ZH_TRIGGERS = ('找设计 Skill', '挑设计 Skill', '筛设计 Skill', '配设计 Skill', '开源设计 Skill', '看设计 Skill 对比')
 
 
 def read(*parts):
@@ -145,15 +144,18 @@ class TestSkillRouting(unittest.TestCase):
         self.assertEqual({'references/%s.md' % t for t in tracks}, linked)
 
     def test_skill_says_nine_tracks_everywhere(self):
-        self.assertIn('nine tracks', self.desc)
         self.assertIn('All nine tracks', self.skill)
         self.assertNotRegex(self.skill, r'(?i)\b(seven|7|eight|8) tracks\b')
 
     def test_description_triggers_the_design_skills_track(self):
-        self.assertIn('Open-source Design Skills', self.desc)
-        self.assertIn('807 tested design skills', self.desc)
-        for trigger in ZH_TRIGGERS:
-            self.assertIn(trigger, self.desc)
+        # The description stays lean (see test_audit_fixes): one English phrase and one Chinese anchor per
+        # track. The full synonym list lives in the routing row, which is only read after the skill loads.
+        self.assertIn('finding/comparing open-source design Skills', self.desc)
+        self.assertIn('807 tested', self.desc)
+        self.assertIn('挑设计 Skill', self.desc)
+        row = next(line for line in self.skill.splitlines() if '(references/design-skills.md)' in line)
+        for trigger in ('找 / 挑 / 筛 / 配设计 Skill', '开源设计 Skill', '看设计 Skill 对比'):
+            self.assertIn(trigger, row)
 
     def test_routing_row_separates_design_from_design_skills(self):
         row = next(line for line in self.skill.splitlines() if '(references/design-skills.md)' in line)
@@ -163,9 +165,17 @@ class TestSkillRouting(unittest.TestCase):
         self.assertIn('never installs', row)
 
     def test_description_triggers_the_research_track(self):
-        self.assertIn('84 empirical research reports', self.desc)
-        for trigger in ('研报', '净利率', '买断还是订阅', '赛道可行性', '冷启动'):
+        for trigger in ('niches', 'net margin', 'pricing', '研报'):
             self.assertIn(trigger, self.desc)
+        row = next(line for line in self.skill.splitlines() if '(references/research.md)' in line)
+        for trigger in ('研报', '净利率', '买断还是订阅', '赛道可行性', '冷启动'):
+            self.assertIn(trigger, row)
+
+    def test_description_names_every_track_and_the_restraint_rule(self):
+        for anchor in ('designing or redesigning app screens', '60fps motion', 'paywalls/onboarding', 'TikTok promo videos',
+                       'store screenshots', 'competitor revenue', 'App Review rejections',
+                       'EVEN IF they never mention Stringers', 'Skip routine code edits'):
+            self.assertIn(anchor, self.desc)
 
     def test_routing_row_separates_research_from_live_market_data(self):
         rows = self.skill.splitlines()

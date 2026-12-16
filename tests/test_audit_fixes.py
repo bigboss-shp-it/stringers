@@ -20,15 +20,19 @@ class TestSkillDescription(unittest.TestCase):
         self.assertLessEqual(len(desc), 1024)
 
     def test_description_fits_the_claude_code_skill_listing_budget(self):
-        # Claude Code lists every skill inside one budget: 1% of the context window, i.e. 8,000 terminal
-        # columns on a 200k model, CJK characters counting 2. Bundled skills are listed first; a custom
-        # skill whose description no longer fits is listed BY NAME ONLY and then never auto-triggers.
-        # Measured on Claude Code 2.1.321 + Sonnet 4.6 with stringers as the only custom skill: 1,039
-        # columns fit with 10 to spare, 1,192 columns dropped the whole description. Stay well below.
+        # Claude Code lists every skill inside one budget: context window x bytes-per-token x 1%, in terminal
+        # columns (CJK = 2). Measured on Claude Code 2.1.321: 30,000 columns on the current default models
+        # (1M context), 8,000 on 200k models such as Sonnet 4.6 / Haiku 4.5. Bundled skills always keep their
+        # full text (6,939 columns headless), so on an 8,000 budget every custom skill shares ~1,100 columns.
+        # They are served by recent usage, then user-level before project-level before plugin skills,
+        # alphabetically; a description that no longer fits is dropped whole (the skill is listed BY NAME
+        # ONLY and never auto-triggers), it is never shortened. With two average third-party skills
+        # installed next to it, a 950-column description survived 18% of real combinations and a
+        # 550-column one 62%. Keep it lean: every added phrase has to earn its columns in a trigger test.
         with open(os.path.join(SKILL, 'SKILL.md'), encoding='utf-8') as f:
             desc = re.search(r'^description: "(.*)"$', f.read(), re.M).group(1)
         columns = sum(2 if unicodedata.east_asian_width(ch) in 'WF' else 1 for ch in desc)
-        self.assertLessEqual(columns, 960)
+        self.assertLessEqual(columns, 550)
 
 
 class TestPreflightAuditFixes(PreflightCase):
