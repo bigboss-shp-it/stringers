@@ -1,89 +1,87 @@
-# Promo Videos & Winning Ad Plays Track (`stringers.io/en/ads/` · `stringers.io/ads/`)
+# Promo Videos — Dual-Track Social Viral + Evergreen Paid Ads (`stringers.io/en/ads/` · `stringers.io/ads/`)
 
-Use this track when the user wants to **write short-form promo video scripts**, **find winning ad hooks**, **plan UGC / faceless screen-recording launch videos**, **repurpose an app's core demo into 3–5 swappable hooks**, or **study what Meta / TikTok / Reels video ads actually keep running profitably** for mobile apps.
+Use this track when the user wants to **research how mobile apps grow via short-form video or photo carousels**, **write TikTok / Reels organic or creator scripts**, **plan faceless screen-recording or small-account launch content**, **benchmark evergreen Meta paid video ads**, or **turn an app's core demo into 3–5 swappable hooks**.
 
-All **814 winning evergreen ads** in this library come from non-game mobile apps earning **≥ $10K/mo**, where each individual ad has run continuously for **60–865 days** across 222 earning apps (242 super-evergreen ads running ≥ 180 days). Every single ad has a standalone **frame-by-frame Markdown teardown** + raw **`.mp4`** video URL, synthesized bottom-up into **26 unnumbered, parallel, cross-category Creative Plays** — **100% free, zero login.**
+This library has **two complementary tracks — 100% free, zero login**, every single item paired with a deep, candid **frame-by-frame / slide-by-slide Markdown teardown** and raw media:
 
-## Step 1 — Inspect the user's actual app first (never write brochure copy)
+1. **Social Viral Track (`organic`, 1,125 items · 284 new earning apps)** — TikTok & Instagram Reels posts with **100K+ views** (**950 videos + 175 photo carousels**) from non-game apps launched within the last 12 months earning **≥ $20K/mo**. Covers official accounts, matrix accounts, founder accounts, ambassadors, disclosed ads, and creator/user posts — with candid flags on whether views look **boosted/paid (`boost: true`)** and whether the structure is truly reproducible (`verdict: "worth"` vs `"partial"`).
+2. **Evergreen Paid Ads Track (`paid`, 814 items · 222 earning apps)** — Meta Ad Library video ads that kept running continuously for **60–865 days** (242 super-evergreen running ≥ 180 days) from non-game apps earning **≥ $10K/mo**.
 
-Before touching ad templates, inspect the current workspace (README, screens, paywall, copy, assets, or user brief) to lock down:
-1. The **single sharpest moment of magic** visible in 2 seconds on screen (before/after, score, output, relief, status shift).
-2. Who actually feels the pain (or holds the wallet) and what awkward excuse / old habit / skepticism stops them today.
-3. Production constraint: **faceless screen-recording** (`A_faceless_screen`), **talking-head / UGC** (`C_ugc_talking`), or **hybrid** — and whether the user needs zero third-party IP (`ip: false`).
+> **Where did static Creative Play cards go?** Cross-case playbooks, category growth patterns, and fake-organic / paid-ROI synthesis now live in Stringers' **live Specialist Research Notebooks** (`tiktok-growth`, `paid-ads-creative`, plus 27 vertical researchers). Query them via `ask_anything` (see `references/market.md`) rather than static templates.
 
-## Step 2 — Pick 2–3 fitting Creative Plays & fetch real teardowns (zero login, play-first, low-token)
+---
 
-**Language:** use `https://stringers.io/ads/` (Chinese) when the user works in Chinese and `https://stringers.io/en/ads/` (English) otherwise. Paths below are identical under both; only the prefix changes.
+## Step 1 — Inspect the user's actual app & growth constraint first
 
-**No workspace clutter:** never create download folders or scratch files inside the user's workspace (no `.dl/`, `tmp/`, `downloads/`, or similar). Read `.md` files straight from `curl -s` stdout. If something must be saved (the JSON index, an MP4), write it only under `/tmp/stringers-ads/`.
+Before pulling benchmarks, inspect the current workspace (or user brief) to lock down:
+1. **The 2-second visual payoff**: what concrete before/after, output, score, relief, or delight is visible on screen immediately?
+2. **Track fit**:
+   - Zero ad budget / organic launch / matrix accounts / photo carousels → start with **Social Viral (`track="social"`)** (filter `worth_only=true`, `small_acct_only=true`, `faceless_only=true`, or `kind="photo"`).
+   - Ready to spend on Meta paid UA / need ROI-proven creatives → start with **Evergreen Paid (`track="ads"`)** (filter `min_days=120`, `faceless_only=true`, `clean_ip_only=true`).
+   - Full-funnel growth research → pull **both tracks** (`track="all"`) + check **`ask_anything`** for category-level researcher synthesis.
+3. **Production constraint**: `faceless` (screen recording / carousel / B-roll / AI visuals), `light_pov` (hands / over-the-shoulder), or `talking` (on-camera founder/creator).
 
-**Fetch in this order — cheapest first:**
+---
 
-1. Pick 2–3 play IDs from the table below (it is already in context; no fetch needed to choose).
-2. Read those plays (~3–6KB each). Each one holds the psychology, execution micro-craft, pitfalls, **and links to its top 10 longest-running winning ad teardowns**:
-   ```bash
-   curl -s https://stringers.io/en/ads/plays/<play-id>.md
-   ```
-3. Read 2–3 of the ad teardowns linked from those plays (~1,600 chars each: second-by-second table + 3 micro-craft insights):
-   ```bash
-   curl -s https://stringers.io/en/ads/reports/<ad-id>.md
-   ```
+## Step 2 — Pull real teardowns (zero login, low token)
 
-That is enough for most requests. Do **not** fetch the full index by default.
+**Language:** use `https://stringers.io/ads/` (Chinese) when the user works in Chinese and `https://stringers.io/en/ads/` (English) otherwise.
 
-**Only when the user needs strict filtering** (faceless only → `tier == "A_faceless_screen"`, a specific category → `cat`, zero third-party IP → `ip == false`, minimum days live, etc.), download the full index (814 ads, ~540KB) to `/tmp` and filter it locally. Never `curl` it to stdout or `cat` it — print only the rows you need:
+**No workspace clutter:** never create `.dl/`, `tmp/`, or download folders inside the user's repo. Stream `.md` files straight from `curl -s` stdout; if caching the JSON index or inspecting a raw `.mp4`, write only to `/tmp/stringers-ads/`.
+
+### Option A — Via Stringers MCP or zero-login Trial API (fastest, cleanest)
+
+If Stringers MCP is connected (or via `POST https://stringers.io/mcp/trial/call` with zero login):
+1. Call **`search_ad_plays`** with filters:
+   - `track`: `"social"` | `"ads"` | `"all"`
+   - `q`, `category`: keyword / category (matches both EN & ZH)
+   - `kind`: `"video"` | `"photo"` (TikTok/Reels photo carousels)
+   - `source`: `"official"` | `"matrix"` | `"founder"` | `"ambassador"` | `"paid_creator"` | `"undisclosed_creator_or_user"`
+   - `faceless_only`: `true` · `small_acct_only`: `true` (<10K fans viral hits) · `worth_only`: `true` · `clean_ip_only`: `true` (ads)
+   - `min_plays` / `min_days` / `min_rev` · `sort`: `"smart"` | `"plays"` | `"like_rate"` | `"days"` | `"rev"`
+2. Fetch **2–4 full teardowns** using **`get_ad_teardown(ad_id="...")`** (`o_...` social video, `c_...` social carousel, `p_...` paid ad).
+3. For broader category strategy, fake-organic forensics, or monetization tie-in, call **`ask_anything`** (note: specialist notebooks are written in Chinese — start with `action="list"` on `scope="tiktok-growth"` or `"paid-ads-creative"`, or grep with Chinese/bilingual terms like `"投流|自然量|矩阵|图文|录屏|hook"`).
+
+### Option B — Direct static JSON + Markdown fetch (zero API calls, works anywhere)
+
+Download the compact dual-track index to `/tmp/stringers-ads/` once and filter locally (never dump the whole JSON to stdout):
 
 ```bash
-mkdir -p /tmp/stringers-ads && curl -s https://stringers.io/en/ads/ads_814_index.json -o /tmp/stringers-ads/index.json
-python3 -c "import json;A=json.load(open('/tmp/stringers-ads/index.json'))['ads'];[print(a['id'],a['days'],a['cat'],a['app'],','.join(a['plays']),sep=' | ') for a in sorted((a for a in A if a['tier']=='A_faceless_screen' and not a['ip']),key=lambda a:-a['days'])[:15]]"
+mkdir -p /tmp/stringers-ads && curl -s https://stringers.io/en/ads/ads_v2_index.json -o /tmp/stringers-ads/index_v2.json
 ```
 
-Adjust the `if` clause as needed (e.g. `a['cat']=='Fitness'`, `'result-first' in a['plays']`). Ad fields: `id`, `app`, `title`, `cat`, `days`, `rev`, `dur`, `tier` (`A_faceless_screen` / `B_light_pov` / `C_ugc_talking` …), `ip`, `plays`, `one`, `url`. Then `curl -s` the matching `reports/<ad-id>.md` as in step 3.
+Filter **Social Viral (`organic`)** — e.g., faceless top picks or photo carousels:
+```bash
+python3 -c "import json; O=json.load(open('/tmp/stringers-ads/index_v2.json'))['organic']; [print(x['rid'], x['kind'], x['plays'], f\"{x['lr']}%\", x['cat'], x['app'], x['label'], x['vr'], sep=' | ') for x in O if x['tier']=='faceless' and x['verdict']=='worth'][:15]"
+```
 
-**Raw MP4** (only when pacing or framing must be inspected visually): `https://stringers.io/media/mv/<ad-id>.mp4` — save to `/tmp/stringers-ads/<ad-id>.mp4`, never into the workspace.
+Filter **Evergreen Paid (`paid`)** — e.g., faceless, clean IP, running 120+ days:
+```bash
+python3 -c "import json; P=json.load(open('/tmp/stringers-ads/index_v2.json'))['paid']; [print(a['rid'], f\"{a['days']}d\", a['cat'], a['app'], a['vr'], sep=' | ') for a in P if a['tier']=='faceless' and not a['ip'] and a['days']>=120][:15]"
+```
 
-### The 26 Parallel Creative Plays (pick 2–3 that fit the product's truth — no hierarchy, combine freely)
+Then read **2–4 matching full teardowns** directly via `curl -s`:
+```bash
+curl -s https://stringers.io/en/ads/reports/<rid>.md
+```
 
-| Play ID | Play Name (EN / 中文) | Proof | Essence |
-|---|---|---|---|
-| `native-disguise` | **Native Disguise** / 素人伪装 | 257 ads · 45 cats · med 134d | Make the first few seconds look like a friend's casual post so nobody clocks it as an ad. |
-| `identity-upgrade` | **Sell the New Identity** / 卖新身份 | 175 ads · 33 cats · med 121d | Don't sell features. Sell how people see you after—and who you become. |
-| `result-first` | **Result First** / 成品先甩 | 160 ads · 32 cats · med 112d | Flash the finished result at 0:00 to hook desire. Cut the process. |
-| `tiny-threshold` | **Tiny Threshold** / 门槛切碎 | 125 ads · 24 cats · med 114d | Slice the commitment into absurdly small numbers and shut down every "I can't" excuse. |
-| `borrowed-voice` | **Borrowed Voice** / 借嘴背书 | 115 ads · 36 cats · med 119d | Let someone else do the gasping and praising. The brand just lays out the evidence. |
-| `face-saving-excuse` | **Face-Saving Excuse** / 替他开脱 | 109 ads · 26 cats · med 148d | Give users a dignified way out first, then hand them the tool. |
-| `guilt-free-permission` | **Permission Slip** / 发放许可 | 106 ads · 24 cats · med 143d | Don't make people quit what they love. Give it a guilt-free label. |
-| `instant-flip` | **One-Frame Flip** / 一帧翻转 | 103 ads · 29 cats · med 127d | Compress before-and-after into a single gesture or frame so the eye gets it instantly. |
-| `pain-live` | **Pain Live** / 痛点直播 | 97 ads · 29 cats · med 153d | Let viewers watch the exact moment someone gets stuck or things go wrong, then bring the app in. |
-| `humble-input` | **Ugly Input** / 原料越土 | 93 ads · 20 cats · med 131d | Deliberately pick the worst, most ordinary input so the gap screams "I could do this too." |
-| `product-as-prop` | **Hidden Product** / 产品藏身 | 88 ads · 26 cats · med 152d | The app only appears in the one second it's needed; the rest belongs to real life and real faces. |
-| `value-first` | **Value-First Sampling** / 先送干货 | 86 ads · 20 cats · med 136d | The ad itself is a free sample lesson; viewers get real value before the brand appears. |
-| `kill-old-way` | **Kill the Old Way** / 堵死旧路 | 75 ads · 27 cats · med 134d | Call out the broken old method or who's ripping them off so the app becomes the only way out. |
-| `viewer-challenge` | **Quiz Provocation** / 出题挑衅 | 62 ads · 21 cats · med 117d | Throw out a question or task for viewers to answer on the spot—once they answer, they're in. |
-| `cliffhanger-cut` | **Cliffhanger Cut** / 悬念截断 | 60 ads · 18 cats · med 99d | Cut one beat before the reveal; the only way to see the answer is to download. |
-| `many-doors` | **Multi-Door Carousel** / 多门轮播 | 58 ads · 13 cats · med 112d | Lock the frame and core line, rapid-fire scenarios—one of them is bound to hit. |
-| `insider-code` | **Insider Signal** / 递个暗号 | 56 ads · 25 cats · med 113d | Frame the app as an insider secret or tip viewers can copy right now. |
-| `preempt-doubt` | **Preempt Skepticism** / 先认怀疑 | 53 ads · 20 cats · med 106d | Say the viewer's doubt out loud before they do, then knock it down on the spot. |
-| `visible-progress` | **Proof of Time** / 进度显影 | 52 ads · 13 cats · med 170d | Use clocks, outfit changes, or a recurring prop to silently prove days really passed. |
-| `money-anchor` | **Money Anchor** / 算账锚定 | 52 ads · 14 cats · med 130d | Convert the benefit into real money so viewers conclude not installing costs them. |
-| `say-clean-show-wild` | **Clean Words, Spicy Visuals** / 嘴正画歪 | 51 ads · 17 cats · med 110d | Keep copy squeaky clean for ad review while visuals hint at the real desire. |
-| `famous-analogy` | **Brand Analogy** / 名牌类比 | 40 ads · 14 cats · med 136d | Hitch the app to a brand people already trust; one analogy replaces a feature explainer. |
-| `low-score-open` | **Low-Score Opener** / 低分开局 | 38 ads · 13 cats · med 190d | Hit the viewer with a specific failing score at 0:00, then raise it on the spot. |
-| `punch-up-rival` | **Competitor Takedown** / 竞品降维 | 36 ads · 12 cats · med 112d | Use a category leader's fame as a stepping stone and speak from above it. |
-| `free-last-strike` | **Free Closer** / 免费反杀 | 20 ads · 11 cats · med 167d | Prove value first, then drop "free" or the safety net as the closing blow. |
-| `pitch-the-payer` | **Pitch the Payer** / 打给买单人 | 19 ads · 9 cats · med 72d | Aim the ad at the parent or partner holding the wallet, selling pride and peace of mind. |
+**Raw media (only if visual pacing/framing needs inspection — save to `/tmp/stringers-ads/`):**
+- Social video: `https://stringers.io/ads-media/om/<id>.mp4`
+- Social carousel slides: `https://stringers.io/ads-media/oc/<id>/slide_01.jpg` ...
+- Paid Meta video: `https://stringers.io/media/mv/<id>.mp4`
 
-**Mandatory Step 2 rule:** Always `curl` and read **at least 2–3 actual `/plays/<play-id>.md` AND 2–3 actual `/reports/<ad-id>.md`** teardowns before writing scripts. The micro-craft details inside the frame-by-frame reports (e.g., exact opening frame timing, native UI overlays, deliberate imperfections, pacing cuts) are what separate evergreen winners from generic AI ad copy.
+**Mandatory Step 2 rule:** Always read **at least 2–4 actual `reports/<rid>.md` teardowns** before writing scripts or growth recommendations. Never fabricate benchmark metrics, hooks, or frame timings from memory.
 
-## Step 3 — Deliver modular, shootable scripts (1 Core Demo × 3–5 Swappable Hooks)
+---
 
-Never output a generic brochure ("Tired of X? Meet App Y! Download now!"). Structure your deliverable for real paid-social & organic iteration:
+## Step 3 — Deliver candid, shootable growth outputs
 
-1. **Cited real benchmarks**: list the 2–3 winning ads you fetched (App name, days live, est. revenue, play IDs, and the exact micro-craft detail you adapted).
-2. **1 Shared Core Demo (seconds 3–18)**: the single reusable middle body showing the app's real UI delivering the payoff—shot or screen-recorded once.
-3. **3–5 Swappable First-3-Second Hooks (seconds 0–3)**: each grounded in a different chosen play, written with **exact visual frame (`0:00–0:03`)**, **verbatim on-screen text**, **spoken line / sound cue**, and **why it stops the scroll**.
-4. **Closing Beat + CTA (last 3–5s)** + optional **matching X / Xiaohongshu / TikTok text-post hook** sharing the same psychological core.
-5. **Production & Compliance Floor (10 Pseudo-Plays to Reject)**:
-   - Never fall back to pseudo-plays: generic *AI Snap-and-Solve*, *Feature Speed-Run* montage, unmotivated *Talking Head / AI Avatar*, hollow *"Free & 100% Accurate"* claims, or *Fake-Feature Hooks* the app cannot actually deliver (which tank retention and trigger ad-account / App Store bans).
-   - Never copy a reference ad's brand, celebrity likeness, copyrighted music/IP, or fabricated testimonials.
-   - If the user asks to **render or assemble the actual video** (e.g., Remotion / FFmpeg / screen capture + voiceover + captions), keep every frame faithful to the real app UI and verify pacing frame-by-frame before handing back the MP4.
+Never output generic brochure copy ("Tired of X? Meet App Y! Download now!"). Structure your deliverable for real execution:
+
+1. **Cited real benchmarks**: list the 2–4 teardowns you actually read (`rid`, App name, views & like rate or days live, est. revenue, source type, and the exact micro-craft detail adapted).
+2. **Honest trap warnings**: if a high-view social benchmark has `boost: true` or suspiciously low engagement (<0.5% like rate), explicitly call out **what to borrow (e.g., screen-recording skeleton)** vs **what NOT to trust (the inflated view count)**.
+3. **Concrete shootable deliverable**:
+   - **For Video**: **1 Shared Core Demo (seconds 3–18)** showing the real app UI + **3–5 Swappable First-3-Second Hooks (seconds 0–3)** with exact visual frame, verbatim on-screen text, spoken line / audio cue, and closing CTA.
+   - **For Photo Carousels (`c_...`)**: exact **Slide-by-Slide Outline (Slides 1–6+)** specifying visual composition, exact text overlay per slide, where the app first enters (often slide 3–5, not slide 1), and save/share trigger.
+   - **Distribution & Execution Note**: specify whether the pattern fits a single founder account, low-follower test/matrix account, creator seeding, or Meta paid testing.
+4. **Compliance & craft floor**: never copy a reference's brand, celebrity/IP likeness, copyrighted audio, or fake features the user's app cannot actually deliver.

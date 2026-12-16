@@ -82,7 +82,7 @@ AI 写代码已经足够快，它真正缺的是**真实移动端的审美品味
 | **移动端 UI 风格** | 300+ 套 iOS 模拟器实渲设计系统（`DESIGN.md` + 4 屏参考条 + `?pick=` 对比板 + 反 AI 味底线），覆盖 SwiftUI / Expo / RN / Flutter | Skill 全量免费 | [浏览 300+ 风格](https://stringers.io/styles/) |
 | **60fps 移动端动效** | 100 个真机 60fps 微交互、弹簧物理、Shader 与 AI 光球（100 SwiftUI · 97 Expo · 66 个可在线把玩） | Skill 全量免费（`index.tsv` + 源码） | [把玩 100 个动效](https://stringers.io/motion/) |
 | **引导与付费墙** | 166+ 款 iPhone 真机实采流程（1,757+ 屏），挂真实月入、广告数、App Store **收费差评反噬率 %** 与纯客观 `FLOW.md` | Skill 全量免费 | [拆解 166 款付费墙](https://stringers.io/flows/) |
-| **常青推广视频** | 814 条连投 60–865 天、月入 ≥ $10K 非游戏 App 赢家视频，附逐帧 `.md` 拆解、原片 `.mp4` 与 26 张跨品类打法卡 | Skill 全量免费 | [研究 814 条广告](https://stringers.io/ads/) |
+| **视频推广（社媒 + 广告）** | 1,125 条近一年赚钱新品 TikTok / Reels 社媒爆款（950 视频 + 175 图文轮播）+ 814 条连投 60–865 天常青 Meta 广告，全附深度逐秒/逐张 `.md` 拆解与原片 | Skill 全量免费 | [研究 1,939 条素材](https://stringers.io/ads/) |
 | **商店页设计 & ASO** | 1,000 款美国高收入非游戏 iOS 商店页（24 品类）：真实 30 字标题/副标题、6.5"–6.9" 完整截图、逐屏 `.md` 拆解、22 张打法卡、`?pick=` 截图方向对比板与 `1290×2796` 出图 | Skill 全量免费 | [浏览 1,000 款商店页](https://stringers.io/aso/) |
 | **App Store 过审预检** | 零依赖 Python 单文件确定性扫描器（`stringer-preflight`）：26 条拒审规则、`文件:行号` + 苹果条款 + PreToolUse 提交拦截钩子 | 100% 免费 & 离线 | [了解过审预检](https://stringers.io/preflight/) |
 | **开源设计 Skill 库** | 807 个开源设计 Skill（UI、动效、视频、PPT、架构图）同题实测「装 vs 不装」：780 张实测卡片、27 个踩雷排除项，按需求筛出带专属推荐理由的 `?pick=` 对比页（[GitHub 每日榜单](https://github.com/komako-workshop/awesome-tested-design-skills)） | Skill 全量免费 | [对比 807 个设计 Skill](https://stringers.io/skills/) |
@@ -198,7 +198,7 @@ AI 写代码已经足够快，它真正缺的是**真实移动端的审美品味
 <p align="center">
   <a href="https://stringers.io/flows/"><strong>浏览全部 166 款实采付费墙与 FLOW.md →</strong></a>
   &nbsp;·&nbsp;
-  <a href="https://stringers.io/ads/"><strong>研究 814 条连投 60–865 天常青广告 →</strong></a>
+  <a href="https://stringers.io/ads/"><strong>研究 1,125 条社媒爆款 + 814 条常青广告 →</strong></a>
 </p>
 
 ---
@@ -265,7 +265,7 @@ curl -sX POST https://stringers.io/mcp/call \
 |---|:---:|---|
 | `search_flows` | 试查可用 | 检索 166+ 款真机实采引导与付费墙（按品类、月入、退出挽留、试用时间轴、提前好评筛选，含收费差评反噬率） |
 | `get_flow` | 试查可用 | 取单款 App 纯客观 `FLOW.md`（商业真值头 + 收费差评反噬率与 1★ 原文 + 每屏文案表 + 全量高清单屏 URL） |
-| `search_ad_plays` | 试查可用 | 检索 814 条跑赢的推广视频广告与 26 种创意打法（按赛道、钩子、打法筛选） |
+| `search_ad_plays` | 试查可用 | 双轨检索 1,125 条社媒爆款（视频/图文）与 814 条常青 Meta 广告（按轨道、品类、来源、是否出镜筛选） |
 | `get_ad_teardown` | 试查可用 | 取单条跑赢视频广告的逐帧拆解 |
 | `search_aso_patterns` | 试查可用 | 检索 1,000 个美区高收入 iOS 商店页与 22 种 ASO 转化模式 |
 | `get_aso_teardown` | 试查可用 | 取单个商店页 ASO 拆解：标题/副标题 60 字符审计、逐屏转化表、截图 URL |
@@ -349,7 +349,7 @@ stringer plays
   - [`references/design.md`](skills/stringers/references/design.md)、[`craft-floor.md`](skills/stringers/references/craft-floor.md)、[`mobile-stacks.md`](skills/stringers/references/mobile-stacks.md) — 移动端 UI 风格
   - [`references/motion.md`](skills/stringers/references/motion.md) — 100 个真机 60fps SwiftUI / Expo 动效
   - [`references/flows.md`](skills/stringers/references/flows.md) — 166+ 款引导与付费墙拆解
-  - [`references/ads.md`](skills/stringers/references/ads.md) — 814 条常青推广视频与 26 张打法卡
+  - [`references/ads.md`](skills/stringers/references/ads.md) — 1,125 条社媒爆款（视频/图文）+ 814 条常青广告拆解
   - [`references/aso.md`](skills/stringers/references/aso.md) — 1,000 款头部商店页拆解、22 张跨品类打法卡与 `1290×2796` 截图渲染
   - [`references/market.md`](skills/stringers/references/market.md) — 52 万 App 商业情报与免登录试查
   - [`references/preflight.md`](skills/stringers/references/preflight.md) — App Store 过审预检、Review Notes 与拒审申诉
