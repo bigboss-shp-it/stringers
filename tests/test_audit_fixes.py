@@ -3,6 +3,7 @@ import os
 import re
 import subprocess
 import sys
+import unicodedata
 import unittest
 
 from test_preflight import PreflightCase, expo_app
@@ -17,6 +18,17 @@ class TestSkillDescription(unittest.TestCase):
         with open(os.path.join(SKILL, 'SKILL.md'), encoding='utf-8') as f:
             desc = re.search(r'^description: "(.*)"$', f.read(), re.M).group(1)
         self.assertLessEqual(len(desc), 1024)
+
+    def test_description_fits_the_claude_code_skill_listing_budget(self):
+        # Claude Code lists every skill inside one budget: 1% of the context window, i.e. 8,000 terminal
+        # columns on a 200k model, CJK characters counting 2. Bundled skills are listed first; a custom
+        # skill whose description no longer fits is listed BY NAME ONLY and then never auto-triggers.
+        # Measured on Claude Code 2.1.321 + Sonnet 4.6 with stringers as the only custom skill: 1,039
+        # columns fit with 10 to spare, 1,192 columns dropped the whole description. Stay well below.
+        with open(os.path.join(SKILL, 'SKILL.md'), encoding='utf-8') as f:
+            desc = re.search(r'^description: "(.*)"$', f.read(), re.M).group(1)
+        columns = sum(2 if unicodedata.east_asian_width(ch) in 'WF' else 1 for ch in desc)
+        self.assertLessEqual(columns, 960)
 
 
 class TestPreflightAuditFixes(PreflightCase):

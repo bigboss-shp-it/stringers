@@ -9,11 +9,11 @@
 *Stop letting your AI guess generic mobile UI, invent paywall pricing, or ship straight into an App Store rejection.*
 
 [![GitHub stars](https://img.shields.io/github/stars/komako-workshop/stringers?style=for-the-badge&logo=github&label=Stars&color=111827)](https://github.com/komako-workshop/stringers/stargazers)
-[![8 Pillars · Zero Login](https://img.shields.io/badge/8_Pillars-Zero_Login-10b981?style=for-the-badge)](https://stringers.io/en/styles/)
+[![9 Pillars · Zero Login](https://img.shields.io/badge/9_Pillars-Zero_Login-10b981?style=for-the-badge)](https://stringers.io/en/styles/)
 [![API · 20 Tools · Free Beta](https://img.shields.io/badge/API_Key-20_Tools_%C2%B7_Free-2563eb?style=for-the-badge)](https://stringers.io/en/start.html#key)
 [![License: MIT](https://img.shields.io/badge/License-MIT-374151?style=for-the-badge)](LICENSE)
 
-[**English**](README.md) · [**中文文档**](README.zh-CN.md) · [UI Styles](https://stringers.io/en/styles/) · [Brand Design (300)](https://stringers.io/en/brands/) · [60fps Motions](https://stringers.io/en/motion/) · [Paywalls](https://stringers.io/en/flows/) · [Promo Videos](https://stringers.io/en/ads/) · [Store Listing & ASO](https://stringers.io/en/aso/) · [Preflight](https://stringers.io/en/preflight/) · [Design Skills](https://stringers.io/en/skills/) · [520k-App API Key](https://stringers.io/en/start.html#key)
+[**English**](README.md) · [**中文文档**](README.zh-CN.md) · [UI Styles](https://stringers.io/en/styles/) · [Brand Design (300)](https://stringers.io/en/brands/) · [60fps Motions](https://stringers.io/en/motion/) · [Paywalls](https://stringers.io/en/flows/) · [Promo Videos](https://stringers.io/en/ads/) · [Store Listing & ASO](https://stringers.io/en/aso/) · [Preflight](https://stringers.io/en/preflight/) · [Design Skills](https://stringers.io/en/skills/) · [Research](https://stringers.io/en/research/) · [520k-App API Key](https://stringers.io/en/start.html#key)
 
 <br/>
 
@@ -27,7 +27,7 @@
 
 ## 30-Second Quickstart
 
-One install gives **Claude Code**, **Cursor**, **Codex**, **Windsurf**, and any Agent Skills client all **8 tracks — zero login required**:
+One install gives **Claude Code**, **Cursor**, **Codex**, **Windsurf**, and any Agent Skills client all **9 tracks — zero login required**:
 
 ```bash
 npx skills add komako-workshop/stringers
@@ -47,6 +47,7 @@ Then just talk to your agent:
 | **06 · Ship** | *"Preflight this Expo app for App Store review — run the scanner, show blockers, and fix only what I approve."* |
 | **07 · Promo Ads** | *"Pull 3 evergreen winning video ads (60+ days live) for my niche and write a 15-second launch script + hook variants."* |
 | **+ · Design Skills** | *"I'm building a scroll-animated product launch page. Use Stringers to shortlist tested design Skills and send me a comparison board to pick from."* |
+| **+ · Research** | *"Should my subscription app sell weekly, annual, or lifetime plans — and how much net margin is left after Apple's cut, AI API costs, and ads?"* |
 
 ---
 
@@ -72,10 +73,10 @@ Coding agents already write code fast — what they lack is **real-device mobile
 └──────────────┘    └──────────────┘    └──────────────┘    └──────────────┘
 
               npx skills add komako-workshop/stringers
-    All 8 tracks work zero-login · 30s free API Key unlocks all 20 tools
+    All 9 tracks work zero-login · 30s free API Key unlocks all 20 tools
 ```
 
-### The 8 Pillars at a Glance
+### The 9 Pillars at a Glance
 
 | Pillar | What Your AI Gets | Zero-Login | Explore |
 |---|---|---|---|
@@ -86,6 +87,7 @@ Coding agents already write code fast — what they lack is **real-device mobile
 | **Store Listing & ASO** | 1,000 top-earning US non-game iOS storefronts across 24 categories: real 30-char Titles/Subtitles, 6.5"–6.9" screenshot galleries, `.md` teardowns, 22 conversion patterns, `?pick=` direction board & `1290×2796` rendering | 100% free via Skill | [Explore 1,000 Storefronts](https://stringers.io/en/aso/) |
 | **App Store Preflight** | Deterministic zero-dependency Python scanner (`stringer-preflight`): 26 rejection rules, `file:line` + Apple guideline + PreToolUse submit hook | 100% free & offline | [Preflight Docs](https://stringers.io/en/preflight/) |
 | **Open-Source Design Skills** | 807 open-source design Skills (UI, motion, video, slides, diagrams), each tested with vs. without the Skill on the same brief: 780 test cards, a 27-entry excluded list & an advisor `?pick=` comparison board with tailored reasons ([Awesome List](https://github.com/komako-workshop/awesome-tested-design-skills)) | 100% free via Skill | [Compare 807 Design Skills](https://stringers.io/en/skills/) |
+| **Empirical Research Reports** | 84 bilingual (EN + 中文) reports on pricing, paywalls, net margin, growth channels, App Review & 27 verticals, recomputed from 550k apps, 11.19M reviews, 166 real-device flows & 4 ad libraries; searched with a zero-dependency `research.py grep` / `read` script over a per-report `description` index | 100% free via Skill, no API key | [Read 84 Reports](https://stringers.io/en/research/) |
 | **520k-App Market Intel** | Revenue, downloads, 7d velocity, 430+ niches, 300+ early birds, 12.4M reviews, 4-platform ads, DuckDB SQL & shareable boards | Zero-login live trial → free API Key | [Get Free API Key](https://stringers.io/en/start.html#key) |
 
 ---
@@ -345,12 +347,13 @@ stringer plays
 
 This repository is the public access layer (docs, Claude Code plugin, Agent Skill, and CLIs). Data pipelines and backend services live privately.
 
-- [`skills/stringers/SKILL.md`](skills/stringers/SKILL.md) — unified 8-track routing skill:
+- [`skills/stringers/SKILL.md`](skills/stringers/SKILL.md) — unified 9-track routing skill:
   - [`references/design.md`](skills/stringers/references/design.md), [`craft-floor.md`](skills/stringers/references/craft-floor.md), [`mobile-stacks.md`](skills/stringers/references/mobile-stacks.md) — mobile UI design
   - [`references/motion.md`](skills/stringers/references/motion.md) — 100 on-device 60fps SwiftUI & Expo motions
   - [`references/flows.md`](skills/stringers/references/flows.md) — 166+ real onboarding & paywall teardowns
   - [`references/ads.md`](skills/stringers/references/ads.md) — 1,125 viral social posts (videos & carousels) + 814 evergreen Meta video ads
   - [`references/aso.md`](skills/stringers/references/aso.md) — 1,000 top-earning iOS storefronts, 22 conversion patterns & `1290×2796` screenshot rendering
+  - [`references/research.md`](skills/stringers/references/research.md) — 84 empirical research reports + [`scripts/research.py`](skills/stringers/scripts/research.py) (`grep` the description index, `read` a report)
   - [`references/market.md`](skills/stringers/references/market.md) — 520k-app market intelligence & zero-login trial
   - [`references/preflight.md`](skills/stringers/references/preflight.md) — App Store preflight, Review Notes & rejection appeals
   - [`references/design-skills.md`](skills/stringers/references/design-skills.md) — 807 tested open-source design Skills & advisor `?pick=` comparison board

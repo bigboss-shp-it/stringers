@@ -141,13 +141,13 @@ class TestSkillRouting(unittest.TestCase):
         linked = set(re.findall(r'\]\((references/[^)#]+\.md)\)', self.skill))
         for rel in linked:
             self.assertTrue(os.path.isfile(os.path.join(SKILL, rel)), rel)
-        tracks = {'design', 'motion', 'flows', 'ads', 'aso', 'market', 'preflight', 'design-skills'}
+        tracks = {'design', 'motion', 'flows', 'ads', 'aso', 'market', 'preflight', 'design-skills', 'research'}
         self.assertEqual({'references/%s.md' % t for t in tracks}, linked)
 
-    def test_skill_says_eight_tracks_everywhere(self):
-        self.assertIn('eight tracks', self.desc)
-        self.assertIn('All eight tracks', self.skill)
-        self.assertNotRegex(self.skill, r'(?i)\b(seven|7) tracks\b')
+    def test_skill_says_nine_tracks_everywhere(self):
+        self.assertIn('nine tracks', self.desc)
+        self.assertIn('All nine tracks', self.skill)
+        self.assertNotRegex(self.skill, r'(?i)\b(seven|7|eight|8) tracks\b')
 
     def test_description_triggers_the_design_skills_track(self):
         self.assertIn('Open-source Design Skills', self.desc)
@@ -162,6 +162,22 @@ class TestSkillRouting(unittest.TestCase):
         self.assertIn('`design.md`', row)
         self.assertIn('never installs', row)
 
+    def test_description_triggers_the_research_track(self):
+        self.assertIn('84 empirical research reports', self.desc)
+        for trigger in ('研报', '净利率', '买断还是订阅', '赛道可行性', '冷启动'):
+            self.assertIn(trigger, self.desc)
+
+    def test_routing_row_separates_research_from_live_market_data(self):
+        rows = self.skill.splitlines()
+        research = next(i for i, line in enumerate(rows) if '(references/research.md)' in line)
+        market = next(i for i, line in enumerate(rows) if '(references/market.md)' in line)
+        self.assertLess(research, market)                       # evidence first, live lookups second
+        self.assertIn('scripts/research.py grep', rows[research])
+        self.assertIn('https://stringers.io/research/', rows[research])
+        self.assertIn('https://stringers.io/en/research/', rows[research])
+        self.assertIn('`market.md`', rows[research])
+        self.assertIn('`research.md` first', rows[market])
+
     def test_frontmatter_version_is_semver(self):
         self.assertRegex(self.skill, r'(?m)^version: \d+\.\d+\.\d+$')
 
@@ -172,7 +188,9 @@ class TestPublicDocsAndManifests(unittest.TestCase):
             text = read(name)
             self.assertIn('(skills/stringers/references/design-skills.md)', text, name)
             self.assertIn('(%s)' % base, text, name)
-            self.assertNotRegex(text, r'(?i)\b7[ _](pillars|tracks)\b', name)
+            self.assertNotRegex(text, r'(?i)\b[78][ _](pillars|tracks)\b', name)
+            self.assertIn('(skills/stringers/references/research.md)', text, name)
+            self.assertIn('(%s)' % base.replace('/skills/', '/research/'), text, name)
 
     def test_plugin_and_marketplace_versions_match(self):
         plugin = json.loads(read('.claude-plugin', 'plugin.json'))
