@@ -1,24 +1,25 @@
-# Promo Videos — Dual-Track Social Viral + Evergreen Paid Ads (`stringers.io/en/ads/` · `stringers.io/ads/`)
+# Promo Videos & Ads — Cross-Platform Library (`stringers.io/en/ads/` · `stringers.io/ads/`)
 
-Use this track when the user wants to **research how mobile apps grow via short-form video or photo carousels**, **write TikTok / Reels organic or creator scripts**, **plan faceless screen-recording or small-account launch content**, **benchmark evergreen Meta paid video ads**, or **turn an app's core demo into 3–5 swappable hooks**.
+Use this track when the user wants to **research how mobile apps advertise or grow via short-form video and photo carousels**, **study Meta or global TikTok / Reels ads and viral hooks**, **write TikTok / Reels / UGC scripts**, **plan faceless screen-recording or small-account launch content**, or **benchmark winning paid & boosted creatives**.
 
-This library has **two complementary tracks — 100% free, zero login**, every single item paired with a deep, candid **frame-by-frame / slide-by-slide Markdown teardown** and raw media:
+This library has **1,957 items across three platforms — 100% free, zero login**, every item paired with a deep **frame-by-frame / slide-by-slide Markdown teardown** and raw media:
 
-1. **Social Viral Track (`organic`, 1,125 items · 284 new earning apps)** — TikTok & Instagram Reels posts with **100K+ views** (**950 videos + 175 photo carousels**) from non-game apps launched within the last 12 months earning **≥ $20K/mo**. Covers official accounts, matrix accounts, founder accounts, ambassadors, disclosed ads, and creator/user posts — with candid flags on whether views look **boosted/paid (`boost: true`)** and whether the structure is truly reproducible (`verdict: "worth"` vs `"partial"`).
-2. **Evergreen Paid Ads Track (`paid`, 814 items · 222 earning apps)** — Meta Ad Library video ads that kept running continuously for **60–865 days** (242 super-evergreen running ≥ 180 days) from non-game apps earning **≥ $10K/mo**.
+1. **Global TikTok (`platform="tiktok"`, 1,041 items · 292 new earning apps worldwide incl. US)** — videos & photo carousels with **100K+ views** from non-game apps launched within the last 12 months earning **≥ $20K/mo**. Covers official accounts, matrix accounts, founder accounts, ambassadors, **disclosed paid creators (`paid_creator`)**, and **433 suspected paid-boost / Spark-Ad posts (`boost: true`)** alongside organic viral hits (`boost: false`).
+2. **Global Instagram Reels (`platform="instagram"`, 99 items)** — 100K+ view Reels & carousels from new earning apps (51 boost-suspected / paid-creator).
+3. **Evergreen Meta Ad Library (`platform="meta"`, 817 items · 225 earning apps)** — Meta Ad Library video ads that ran continuously for **60–865 days** (245 super-evergreen running ≥ 180 days) from non-game apps earning **≥ $10K/mo**.
 
-> **Where did static Creative Play cards go?** Cross-case playbooks, category growth patterns, and fake-organic / paid-ROI synthesis now live in Stringers' **live Specialist Research Notebooks** (`tiktok-growth`, `paid-ads-creative`, plus 27 vertical researchers). Query them via `ask_anything` (see `references/market.md`) rather than static templates.
+Note on coverage: the same cross-platform video coverage is also surfaced inside **`get_app`** under the app's advertising section when that app appears in this library.
 
 ---
 
-## Step 1 — Inspect the user's actual app & growth constraint first
+## Step 1 — Inspect the user's actual app & goal first
 
-Before pulling benchmarks, inspect the current workspace (or user brief) to lock down:
+Before pulling benchmarks, lock down:
 1. **The 2-second visual payoff**: what concrete before/after, output, score, relief, or delight is visible on screen immediately?
-2. **Track fit**:
-   - Zero ad budget / organic launch / matrix accounts / photo carousels → start with **Social Viral (`track="social"`)** (filter `worth_only=true`, `small_acct_only=true`, `faceless_only=true`, or `kind="photo"`).
-   - Ready to spend on Meta paid UA / need ROI-proven creatives → start with **Evergreen Paid (`track="ads"`)** (filter `min_days=120`, `faceless_only=true`, `clean_ip_only=true`).
-   - Full-funnel growth research → pull **both tracks** (`track="all"`) + check **`ask_anything`** for category-level researcher synthesis.
+2. **Platform & spend slice (orthogonal filters)**:
+   - Studying **paid & boosted app advertising across platforms** → start with **`track="ads"`** (returns Meta evergreen ads **plus** global TikTok/Reels suspected-boost & `paid_creator` posts), or slice directly by **`platform="tiktok"` + `boost_only=true`** vs **`platform="meta"` + `min_days=120`**.
+   - Studying **global TikTok / Reels growth** (organic + matrix + creator + boosted) → **`platform="tiktok"`** (or `platform="instagram"`), optionally adding `worth_only=true`, `small_acct_only=true`, `faceless_only=true`, or `kind="photo"`.
+   - Full cross-platform view → **`search_ad_plays(q=..., category=...)`** with `platform="all", track="all"`.
 3. **Production constraint**: `faceless` (screen recording / carousel / B-roll / AI visuals), `light_pov` (hands / over-the-shoulder), or `talking` (on-camera founder/creator).
 
 ---
@@ -32,15 +33,16 @@ Before pulling benchmarks, inspect the current workspace (or user brief) to lock
 ### Option A — Via Stringers MCP or zero-login Trial API (fastest, cleanest)
 
 If Stringers MCP is connected (or via `POST https://stringers.io/mcp/trial/call` with zero login):
-1. Call **`search_ad_plays`** with filters:
-   - `track`: `"social"` | `"ads"` | `"all"`
+1. Call **`search_ad_plays`** with orthogonal filters:
+   - `platform`: `"all"` | `"meta"` | `"tiktok"` | `"instagram"`
+   - `track`: `"all"` | `"ads"` | `"social"` (`"ads"` covers Meta evergreen ads + global TikTok/Reels boosted & `paid_creator` posts unless narrowed by `platform="meta"` or `min_days`)
+   - `boost_only`: `true` (global TikTok/Reels suspected paid-boost / `paid_creator` posts)
    - `q`, `category`: keyword / category (matches both EN & ZH)
    - `kind`: `"video"` | `"photo"` (TikTok/Reels photo carousels)
    - `source`: `"official"` | `"matrix"` | `"founder"` | `"ambassador"` | `"paid_creator"` | `"undisclosed_creator_or_user"`
-   - `faceless_only`: `true` · `small_acct_only`: `true` (<10K fans viral hits) · `worth_only`: `true` · `clean_ip_only`: `true` (ads)
-   - `min_plays` / `min_days` / `min_rev` · `sort`: `"smart"` | `"plays"` | `"like_rate"` | `"days"` | `"rev"`
-2. Fetch **2–4 full teardowns** using **`get_ad_teardown(ad_id="...")`** (`o_...` social video, `c_...` social carousel, `p_...` paid ad).
-3. For broader category strategy, fake-organic forensics, or monetization tie-in, call **`ask_anything`** (note: specialist notebooks are written in Chinese — start with `action="list"` on `scope="tiktok-growth"` or `"paid-ads-creative"`, or grep with Chinese/bilingual terms like `"投流|自然量|矩阵|图文|录屏|hook"`).
+   - `faceless_only`: `true` · `small_acct_only`: `true` (<10K fans viral hits) · `worth_only`: `true` · `clean_ip_only`: `true` (Meta)
+   - `min_plays` / `min_days` (Meta) / `min_rev` · `sort`: `"smart"` | `"plays"` | `"like_rate"` | `"days"` | `"rev"`
+2. Fetch **2–4 full teardowns** using **`get_ad_teardown(ad_id="...")`** (`o_...` social video, `c_...` social carousel, `p_...` Meta ad).
 
 ### Option B — Direct static JSON + Markdown fetch (zero API calls, works anywhere)
 
