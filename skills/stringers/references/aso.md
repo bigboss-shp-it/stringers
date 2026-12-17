@@ -23,7 +23,7 @@ Verify exact Apple character limits in Python before delivering metadata:
 
 ## 3. Visually calibrate on 3 high-revenue storefronts from the library
 
-Search the slim index (`aso_1000_slim.json`, ~220KB; full `aso_1000_index.json` is ~2.9MB — never dump either to stdout) across `title`, `sub`, `one`, `cat`, and `plays` tags so you pull both direct category peers and strong cross-category visual references:
+Search the slim index (`aso_1000_slim.json`, ~650KB in English / ~800KB in Chinese; full `aso_1000_index.json` is ~2.9MB — never dump either to stdout) across `title`, `sub`, `one`, `cat`, and `plays` tags so you pull both direct category peers and strong cross-category visual references:
 ```bash
 mkdir -p /tmp/stringers-aso && curl -sf https://stringers.io/en/aso/aso_1000_slim.json -o /tmp/stringers-aso/slim.json && python3 -c '
 import json
