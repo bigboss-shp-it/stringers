@@ -28,7 +28,7 @@ python3 <skill-dir>/scripts/research.py grep "热量 calorie" --cat verticals   
 python3 <skill-dir>/scripts/research.py list                                    # category overview; list --cat growth for titles
 ```
 
-Results are ranked (title / slug hits outweigh description hits) and print `slug`, category, both titles, the description, and both URLs. Weak or empty result → retry once with synonyms; still nothing → say no report covers it and continue with [market.md](market.md) (`ask_anything`).
+Results are ranked (title / slug hits outweigh description hits) and print `slug`, category, both titles, the description, and both URLs. Weak or empty result → retry once with synonyms; still nothing → say no report covers it and continue with the live tools in [market.md](market.md).
 
 **Step 2 — read the 1–2 best matches** (do not answer from the one-line description alone):
 
@@ -55,4 +55,4 @@ The default output is the report's key-findings section plus an outline; pull on
 | One specific app or competitor right now: its latest monthly revenue, live ads, recent 1–2★ reviews; today's breakout apps; a filtered list of apps or niches | [market.md](market.md) — live trial / API tools |
 | Both ("is AI calorie tracking still open, and how is Cal AI doing this month?") | Report first for the pattern, then one live `get_app` / `search_apps` call for the current number |
 
-Do not call the live API or `ask_anything` for a question a report already answers, and do not use a report as a substitute for a specific app's current numbers — reports are dated snapshots (the header line shows `published_at`).
+Do not call the live API for a question a report already answers, and do not use a report as a substitute for a specific app's current numbers — reports are dated snapshots (the header line shows `published_at`).

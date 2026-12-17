@@ -73,7 +73,7 @@ Coding agents already write code fast — what they lack is **real-device mobile
 └──────────────┘    └──────────────┘    └──────────────┘    └──────────────┘
 
               npx skills add komako-workshop/stringers
-    All 9 tracks work zero-login · 30s free API Key unlocks all 20 tools
+    All 9 tracks work zero-login · 30s free API Key unlocks all 23 tools
 ```
 
 ### The 9 Pillars at a Glance
@@ -207,7 +207,7 @@ Never copy a high-revenue paywall blindly. Stringers pairs real-device captured 
 
 ## Unlock All 20 Tools with a Free `STRINGERS_API_KEY` (30 Seconds · Free in Beta)
 
-With only `npx skills add komako-workshop/stringers`, your agent already gets **live read-only trial queries** (15 tools) against the 520k-app database (`POST /mcp/trial/call`). Unlock all **20 live data tools** (batch review pain-point mining, 4-platform live ad checks, competitor comparison, DuckDB SQL, and shareable web boards) and high daily quota in 30 seconds:
+With only `npx skills add komako-workshop/stringers`, your agent already gets **live read-only trial queries** (18 tools) against the 520k-app database (`POST /mcp/trial/call`). Unlock all **23 live data tools** (batch review pain-point mining, 4-platform live ad checks, competitor comparison, DuckDB SQL, and shareable web boards) and high daily quota in 30 seconds:
 
 1. Claim your free `STRINGERS_API_KEY` (`wt_...`) at **[stringers.io/en/start.html#key](https://stringers.io/en/start.html#key)** (Google or phone, no card required).
 2. Save it locally in your own terminal to `~/.config/stringers/key` (`chmod 600`, or `export STRINGERS_API_KEY=...` — never paste raw keys into chat); your agent picks it up immediately with zero client restarts.
@@ -257,11 +257,11 @@ curl -sX POST https://stringers.io/mcp/call \
 </details>
 
 <details>
-<summary><strong>All 20 Data Tools (Zero-Login Trial vs. Free API Key)</strong></summary>
+<summary><strong>All 23 Data Tools (Zero-Login Trial vs. Free API Key)</strong></summary>
 
 <br/>
 
-All 20 tools are read-only queries against the live Stringers database.
+All 23 tools are read-only queries against the live Stringers database (18 work on the zero-login trial; 5 need the free API Key).
 
 | Tool | Access | What it does |
 |---|:---:|---|
@@ -280,6 +280,9 @@ All 20 tools are read-only queries against the live Stringers database.
 | `get_app` | Trial | Single-app dossier with optional `sections` (`reviews`, `charts`, `release_notes`, `ads`, `research`, `description`, `developer`, `daily`, `wave`, `all`); live Apple + Meta ad check (`check_ads=true` with API Key) |
 | `feed` | Trial | Daily breakout apps with root-cause investigations (`day`, `q`, `slug`) |
 | `plays` | Trial | Distilled acquisition, cold-start, and monetization playbooks (`id`, `q`, `case_q`, `case_key`) |
+| `search_styles` | Trial | Search 301 curated mobile app UI styles and 300 brand-inspired `DESIGN.md` files (color tokens, typography, components, reference screens) |
+| `search_motions` | Trial | Search 100 real-device 60fps interaction motions with runnable SwiftUI / Expo (Reanimated) source |
+| `search_preflight` | Trial | Search the 26 high-frequency App Store rejection rules and their fixes, plus the 5 manual pre-submission checks |
 | `get_reviews` | API Key | Batch real user reviews & star distribution for 1–10 apps (12.41M reviews indexed) to surface shared 1–2★ pain points |
 | `compare_apps` | API Key | 2–3 competitors side by side: revenue, downloads, top markets, ad activity, and real 1–2★ reviews |
 | `research_app` | API Key | Full single-app research bundle (revenue, reviews, charts, release notes, 4-platform ads, write-ups) + web verification checklist |

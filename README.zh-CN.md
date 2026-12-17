@@ -207,7 +207,7 @@ AI 写代码已经足够快，它真正缺的是**真实移动端的审美品味
 
 ## 30 秒免费领 `STRINGERS_API_KEY` 解锁全部 20 工具（公测免费）
 
-只装 Skill 即可**免登录实时试查**（15 个工具）52 万 App 真实库（`POST /mcp/trial/call`）。30 秒免费领取 `STRINGERS_API_KEY` 可解锁全部 **20 个数据工具**（批量挖 1–2 星评论痛点、四平台实时广告核查、多竞品对比、只读 DuckDB SQL、一键发布可分享清单板）与高额每日调用量：
+只装 Skill 即可**免登录实时试查**（18 个工具）52 万 App 真实库（`POST /mcp/trial/call`）。30 秒免费领取 `STRINGERS_API_KEY` 可解锁全部 **23 个数据工具**（批量挖 1–2 星评论痛点、四平台实时广告核查、多竞品对比、只读 DuckDB SQL、一键发布可分享清单板）与高额每日调用量：
 
 1. 打开 **[stringers.io/start.html#key](https://stringers.io/start.html#key)** 免费登录领取 `wt_` 开头的 `STRINGERS_API_KEY`（手机号验证码或 Google 账号，免绑卡）。
 2. 在自己本地终端写入 `~/.config/stringers/key`（`chmod 600`，或 `export STRINGERS_API_KEY=...`，切勿将明文 Key 粘贴到聊天框）；Skill 立即自动生效、无需重启客户端。
@@ -257,11 +257,11 @@ curl -sX POST https://stringers.io/mcp/call \
 </details>
 
 <details>
-<summary><strong>完整 20 个数据工具清单（免登录试查 vs 免费 API Key）</strong></summary>
+<summary><strong>完整 23 个数据工具清单（免登录试查 vs 免费 API Key）</strong></summary>
 
 <br/>
 
-全部 20 个工具均为只读数据查询。
+全部 23 个工具均为只读数据查询（其中 18 个免登录可试查，5 个需免费 API Key）。
 
 | 工具 | 权限 | 做什么 |
 |---|:---:|---|
@@ -280,6 +280,9 @@ curl -sX POST https://stringers.io/mcp/call \
 | `get_app` | 试查可用 | 单 App 全维档案；按需附加 `reviews` / `charts` / `release_notes` / `ads` / `research` / `all`；配 API Key 后支持 `check_ads=true` 实时查广告 |
 | `feed` | 试查可用 | 市场动态：每日突然异动的小产品及原因调查 |
 | `plays` | 试查可用 | 打法库：起量 / 冷启动 / 变现打法与实证案例检索（`case_q` / `case_key`） |
+| `search_styles` | 试查可用 | 检索 301 套移动 App UI 设计风格与 300 份品牌风格 `DESIGN.md`（配色 Token、字体、组件写法、参考界面） |
+| `search_motions` | 试查可用 | 检索 100 个真机 60fps 实录交互动效，附可运行的 SwiftUI / Expo（Reanimated）源码 |
+| `search_preflight` | 试查可用 | 检索 26 条高频 App Store 拒审规则与修法，以及上架前 5 件人工核查事项 |
 | `get_reviews` | 需 API Key | 一次批量拉取 1–10 个 App 的星级分布与真实低分评论（1,241 万条已建索引），快速归纳共同痛点 |
 | `compare_apps` | 需 API Key | 2–3 款竞品并排对比：收入、下载、主力市场、投放与真实 1–2 星差评 |
 | `research_app` | 需 API Key | 单个 App 全套调研真值材料 + 联网核查清单 |
