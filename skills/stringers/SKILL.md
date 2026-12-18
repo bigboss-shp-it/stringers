@@ -27,7 +27,7 @@ One toolbox for indie mobile app builders — pairing **mobile visual craft** (`
 
 ## Tool Commands (`/preflight`, `/paywall`)
 
-When the message names a tool command — `/preflight`, `/paywall` (also `/stringers preflight`, `/stringers paywall`), or a short instruction copied from the website such as "用 Stringers 的 /preflight …" or "Use Stringers /paywall …" — read that one file now and follow it as the contract for this turn, instead of picking a track from the table above. Each tool file names the reference it reuses. Index: [tools/README.md](tools/README.md).
+When the message names a tool command — `/preflight`, `/paywall` (also `/stringers preflight`, `/stringers paywall`), or a short instruction copied from the website such as "用 Stringers 的 /preflight …" or "Use Stringers /paywall …" — read that one file now and follow it as the contract for this turn, instead of picking a track from the table above. Each tool file names the reference it reuses and says when to open it, so read the tool file first and do not open a reference alongside it. Index: [tools/README.md](tools/README.md).
 
 | Command | Load | Contract |
 |---|---|---|
