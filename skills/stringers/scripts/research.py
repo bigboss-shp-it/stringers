@@ -1,16 +1,18 @@
 #!/usr/bin/env python3
-"""Search and read the Stringers empirical research reports (zero login, no API key).
+"""Search and read the 54 Stringers Playbooks - hands-on guides for indie app builders (zero login, no API key).
 
-    python3 research.py grep "周卡 年卡 pricing"            # rank reports by the bilingual description index
-    python3 research.py grep "hard paywall|freemium" --cat pricing --limit 5
-    python3 research.py list                                # the 8 categories; add --cat verticals for titles
-    python3 research.py read app-subscription-pricing       # key findings + section outline (Chinese)
-    python3 research.py read app-subscription-pricing --lang en --section weekly
-    python3 research.py read app-subscription-pricing --full
+    python3 research.py grep "付费墙 硬墙 软墙"                # rank playbooks by title, slug, category and description
+    python3 research.py grep "hard paywall|freemium" --cat monetization --limit 5
+    python3 research.py list                                  # the 6 pillars; add --cat growth for titles + slugs
+    python3 research.py read hard-vs-soft-paywall-placement   # key takeaways + section outline (Chinese)
+    python3 research.py read hard-vs-soft-paywall-placement --lang en --section "hard paywall"
+    python3 research.py read hard-vs-soft-paywall-placement --full
 
-Index: https://stringers.io/research/index.tsv, cached at ~/.cache/stringers/research-index.tsv for
-6 hours (reports for 24 hours). --refresh re-downloads; when offline the cached copy is used.
-Standard library only.
+Index: https://stringers.io/playbooks/index.tsv (--lang en: https://stringers.io/en/playbooks/index.tsv), 7 columns
+`slug / published_date / category / title / description / url / md_url`, cached under ~/.cache/stringers/ for
+6 hours (playbooks for 24 hours). --refresh re-downloads; when offline the cached copy is used.
+The file keeps its historical name: this track used to serve the research reports that the playbooks replaced
+(https://stringers.io/research/ now redirects to /playbooks/). Standard library only.
 """
 import argparse
 import difflib
@@ -26,18 +28,25 @@ import time
 import urllib.error
 import urllib.request
 
-BASE = os.environ.get('STRINGERS_RESEARCH_BASE', 'https://stringers.io').rstrip('/')
+BASE = (os.environ.get('STRINGERS_PLAYBOOKS_BASE') or os.environ.get('STRINGERS_RESEARCH_BASE')
+        or 'https://stringers.io').rstrip('/')
 CACHE_DIR = os.environ.get('STRINGERS_CACHE_DIR') or os.path.join(os.path.expanduser('~'), '.cache', 'stringers')
-INDEX_CACHE = os.path.join(CACHE_DIR, 'research-index.tsv')
+PREFIX = {'zh': '/playbooks/', 'en': '/en/playbooks/'}
 INDEX_TTL = 6 * 3600
-REPORT_TTL = 24 * 3600
-USER_AGENT = 'stringers-skill-research (+https://stringers.io)'  # the CDN rejects the default Python-urllib agent
+PLAYBOOK_TTL = 24 * 3600
+USER_AGENT = 'stringers-skill/1.13 (+https://stringers.io)'  # the CDN answers the default Python-urllib agent with 403
 
-TITLE_FIELDS = ('slug', 'card_title', 'card_title_en')
-CAT_FIELDS = ('cat', 'cat_en', 'sub', 'sub_en')
-SEARCH_FIELDS = TITLE_FIELDS + CAT_FIELDS + ('description',)
+# `alt_*` = the same playbook in the other language, merged in so a query matches Chinese and English wording
+TITLE_FIELDS = ('slug', 'title', 'alt_title')
+CAT_FIELDS = ('category', 'alt_category')
+DESC_FIELDS = ('description', 'alt_description')
+SEARCH_FIELDS = TITLE_FIELDS + CAT_FIELDS + DESC_FIELDS
 W_TITLE, W_DESC, W_CAT, W_PARTIAL = 3.0, 1.0, 0.5, 0.4
 CJK = r'\u3400-\u9fff'
+
+
+class FetchError(Exception):
+    pass
 
 
 def die(message, code=2):
@@ -63,7 +72,7 @@ def download(url):
         return out.stdout.decode('utf-8')
 
 
-def cached_fetch(url, path, ttl, refresh=False):
+def cached_fetch(url, path, ttl, refresh=False, quiet=False):
     """Fresh cache -> cache; otherwise download; if the download fails, fall back to a stale cache."""
     age = time.time() - os.path.getmtime(path) if os.path.isfile(path) else None
     if age is not None and age < ttl and not refresh:
@@ -73,10 +82,11 @@ def cached_fetch(url, path, ttl, refresh=False):
         text = download(url)
     except Exception as exc:
         if isinstance(exc, urllib.error.HTTPError) and exc.code == 404:
-            die('not found: %s' % url)
+            raise FetchError('not found: %s' % url)
         if age is None:
-            die('cannot download %s (%s) and there is no cached copy yet' % (url, exc))
-        print('research.py: offline (%s) - using the copy cached %.1f h ago' % (exc, age / 3600), file=sys.stderr)
+            raise FetchError('cannot download %s (%s) and there is no cached copy yet' % (url, exc))
+        if not quiet:
+            print('research.py: offline (%s) - using the copy cached %.1f h ago' % (exc, age / 3600), file=sys.stderr)
         with open(path, encoding='utf-8') as f:
             return f.read()
     os.makedirs(os.path.dirname(path), exist_ok=True)
@@ -87,34 +97,62 @@ def cached_fetch(url, path, ttl, refresh=False):
     return text
 
 
-def load_index(refresh=False):
-    text = cached_fetch(BASE + '/research/index.tsv', INDEX_CACHE, INDEX_TTL, refresh)
-    lines = [line for line in text.split('\n') if line.strip()]
-    header = lines[0].split('\t')
-    if 'slug' not in header:
-        die('unexpected index format (no slug column) - retry with --refresh')
-    rows = []
-    for line in lines[1:]:
-        row = dict(zip(header, line.split('\t')))
-        if not row.get('description'):  # index published without the description column
-            row['description'] = ' '.join(filter(None, (row.get('card_insight'), row.get('card_insight_en'))))
-        rows.append(row)
+def other(lang):
+    return 'en' if lang == 'zh' else 'zh'
+
+
+def page_url(slug, lang):
+    return '%s%s%s/' % (BASE, PREFIX[lang], slug)
+
+
+def fetch_index(lang, refresh=False, quiet=False):
+    """One language's index.tsv as a list of dicts keyed by its header row (column order is not assumed)."""
+    path = os.path.join(CACHE_DIR, 'playbooks-index-%s.tsv' % lang)
+    text = cached_fetch(BASE + PREFIX[lang] + 'index.tsv', path, INDEX_TTL, refresh, quiet)
+    lines = [line.rstrip('\r') for line in text.split('\n') if line.strip()]
+    header = lines[0].lstrip('\ufeff').split('\t') if lines else []
+    if 'slug' not in header or 'title' not in header:
+        raise FetchError('unexpected index format (no slug / title column) - retry with --refresh')
+    rows = [dict(zip(header, line.split('\t'))) for line in lines[1:]]
+    return [row for row in rows if row.get('slug')]
+
+
+def load_index(lang='zh', refresh=False):
+    """The `lang` index, each row extended with the other language's title / category / description.
+
+    The other-language index only widens what `grep` and `--cat` can match, so it is best effort:
+    if it cannot be fetched the search runs on the `lang` index alone.
+    """
+    rows = fetch_index(lang, refresh)
+    try:
+        alt = {row['slug']: row for row in fetch_index(other(lang), refresh, quiet=True)}
+    except FetchError:
+        alt = {}
+    for row in rows:
+        twin = alt.get(row['slug'], {})
+        for field in ('title', 'category', 'description'):
+            row.setdefault(field, '')
+            row['alt_' + field] = twin.get(field, '')
     return rows
+
+
+def cat_label(row):
+    return ' / '.join(filter(None, (row.get('category'), row.get('alt_category'))))
 
 
 def filter_cat(rows, cat):
     if not cat:
         return rows
     needle = cat.lower()
-    hits = [r for r in rows if any(needle in r.get(f, '').lower() for f in CAT_FIELDS)]
-    if not hits:
-        cats = sorted({'%s / %s' % (r.get('cat', ''), r.get('cat_en', '')) for r in rows})
-        die('no category matches "%s". Categories: %s' % (cat, '; '.join(cats)))
-    return hits
-
-
-def urls(slug):
-    return '%s/research/%s/' % (BASE, slug), '%s/en/research/%s/' % (BASE, slug)
+    for probe in (needle, needle.rstrip('s')):  # "verticals" still finds "Vertical Niches"
+        hits = [r for r in rows if probe and any(probe in r.get(f, '').lower() for f in CAT_FIELDS)]
+        if hits:
+            return hits
+    cats = []
+    for row in rows:
+        if cat_label(row) not in cats:
+            cats.append(cat_label(row))
+    die('no category matches "%s". Categories: %s' % (cat, '; '.join(cats)))
 
 
 # ---------------------------------------------------------------- grep
@@ -160,11 +198,11 @@ def term_weight(rx, row):
     weight = 0.0
     if any(rx.search(row.get(f, '')) for f in TITLE_FIELDS) or rx.search(row.get('slug', '').replace('-', ' ')):
         weight += W_TITLE
-    if rx.search(row.get('description', '')):
+    if any(rx.search(row.get(f, '')) for f in DESC_FIELDS):
         weight += W_DESC
     if any(rx.search(row.get(f, '')) for f in CAT_FIELDS):
         weight += W_CAT
-    if weight:  # tie-break: the report that says it more often wins
+    if weight:  # tie-break: the playbook that says it more often wins
         weight += 0.1 * min(5, sum(len(rx.findall(row.get(f, ''))) for f in SEARCH_FIELDS))
     return weight
 
@@ -214,26 +252,24 @@ def search(rows, pattern):
 
 
 def cmd_grep(args):
-    rows = filter_cat(load_index(args.refresh), args.cat)
+    rows = filter_cat(load_index(args.lang, args.refresh), args.cat)
     hits, pieces = search(rows, args.pattern)
     if not hits:
-        print('No report matches "%s". Try 2-4 shorter keywords in Chinese or English '
-              '(e.g. "周卡 年卡 pricing"), or run `list` to browse the categories.' % args.pattern)
+        print('No playbook matches "%s". Try 2-4 shorter keywords in Chinese or English '
+              '(e.g. "付费墙 paywall"), or run `list` to browse the categories.' % args.pattern)
         return 1
     shown = hits[:args.limit]
-    print('%d of %d reports match "%s"%s - top %d:\n' % (
+    print('%d of %d playbooks match "%s"%s - top %d:\n' % (
         len(hits), len(rows), args.pattern, ' in "%s"' % args.cat if args.cat else '', len(shown)))
     if pieces:
-        print('(no report contains the whole phrase; matched its pieces: %s - '
+        print('(no playbook contains the whole phrase; matched its pieces: %s - '
               'space-separated keywords rank better)\n' % ' '.join(pieces))
     for n, (row, score) in enumerate(shown, 1):
-        zh_url, en_url = urls(row['slug'])
-        cat = ' / '.join(filter(None, (row.get('cat'), row.get('sub'), row.get('cat_en'), row.get('sub_en'))))
-        print('%d. %s  [%s]  score %.1f' % (n, row['slug'], cat, score))
-        print('   %s | %s' % (row.get('card_title', ''), row.get('card_title_en', '')))
+        print('%d. %s  [%s]  score %.1f' % (n, row['slug'], cat_label(row), score))
+        print('   %s' % ' | '.join(filter(None, (row['title'], row['alt_title']))))
         print('   %s' % row['description'])
-        print('   zh: %s\n   en: %s\n' % (zh_url, en_url))
-    print('Next: python3 %s read <slug> [--lang en] [--section <keyword>]  -> real figures, samples and method.'
+        print('   zh: %s\n   en: %s\n' % (page_url(row['slug'], 'zh'), page_url(row['slug'], 'en')))
+    print('Next: python3 %s read <slug> [--lang en] [--section <keyword>]  -> the steps, real figures and examples.'
           % os.path.basename(sys.argv[0]))
     return 0
 
@@ -241,26 +277,21 @@ def cmd_grep(args):
 # ---------------------------------------------------------------- list
 
 def cmd_list(args):
-    rows = load_index(args.refresh)
+    rows = load_index(args.lang, args.refresh)
     if args.cat:
         hits = filter_cat(rows, args.cat)
-        print('%d reports in "%s":\n' % (len(hits), args.cat))
+        print('%d playbooks in "%s":\n' % (len(hits), args.cat))
         for row in hits:
-            print('%s\n   %s | %s' % (row['slug'], row.get('card_title', ''), row.get('card_title_en', '')))
+            print('%s\n   %s' % (row['slug'], ' | '.join(filter(None, (row['title'], row['alt_title'])))))
         return 0
-    cats, subs = {}, {}
+    cats = {}
     for row in rows:
-        cats.setdefault((row.get('cat', ''), row.get('cat_en', '')), []).append(row)
-        if row.get('sub'):
-            subs.setdefault((row.get('cat', ''), row['sub'], row.get('sub_en', '')), []).append(row)
-    print('%d empirical research reports, %d categories (zh / en):\n' % (len(rows), len(cats)))
-    for (cat, cat_en), items in cats.items():
-        print('%-3d %s / %s' % (len(items), cat, cat_en))
-        for (parent, sub, sub_en), sub_items in subs.items():
-            if parent == cat:
-                print('      %-2d %s / %s' % (len(sub_items), sub, sub_en))
+        cats.setdefault(cat_label(row), []).append(row)
+    print('%d Stringers playbooks, %d categories:\n' % (len(rows), len(cats)))
+    for label, items in cats.items():
+        print('%-3d %s' % (len(items), label))
     print('\nlist --cat <category>   -> every title + slug in one category (zh or en name, substring ok)')
-    print('grep "<keywords>"       -> rank reports for a question')
+    print('grep "<keywords>"       -> rank playbooks for a question')
     return 0
 
 
@@ -278,7 +309,7 @@ def split_frontmatter(text):
 
 
 def headings(body):
-    """[(line_no, level, title)] for ## .. #### headings (# is the report title)."""
+    """[(line_no, level, title)] for ## .. #### headings (# is the playbook title)."""
     out = []
     for n, line in enumerate(body.split('\n')):
         match = re.match(r'(#{2,4}) +(.*)', line)
@@ -299,25 +330,37 @@ def outline(heads):
     return '\n'.join('%s%s' % ('  ' * (lvl - 2), title) for _n, lvl, title in heads if lvl <= 3)
 
 
+def suggest(slug, rows):
+    """Closest slugs for a mistyped or retired slug: spelling first, then the slug's words as a query."""
+    known = [r['slug'] for r in rows]
+    close = difflib.get_close_matches(slug, known, n=3, cutoff=0.5)
+    for row, _score in search(rows, slug.replace('-', ' '))[0]:
+        if len(close) >= 3:
+            break
+        if row['slug'] not in close:
+            close.append(row['slug'])
+    return close
+
+
 def cmd_read(args):
-    slug = args.slug.strip().rstrip('/').split('/')[-1]  # a pasted report URL works too
+    slug = re.sub(r'/?index\.md$', '', args.slug.strip()).rstrip('/').split('/')[-1]  # a pasted page URL works too
     if not re.fullmatch(r'[a-z0-9][a-z0-9-]*', slug):
         die('invalid slug "%s" - run `grep` or `list --cat` to get one' % args.slug)
-    known = [r['slug'] for r in load_index()]
-    if slug not in known:
-        close = difflib.get_close_matches(slug, known, n=3, cutoff=0.5)
-        die('unknown slug "%s".%s Run `grep "<keywords>"` to find the right one.' % (
-            slug, ' Did you mean: %s?' % ', '.join(close) if close else ''))
-    prefix = '/en/research/' if args.lang == 'en' else '/research/'
-    path = os.path.join(CACHE_DIR, 'research', args.lang, slug + '.md')
-    meta, body = split_frontmatter(cached_fetch('%s%s%s/index.md' % (BASE, prefix, slug), path, REPORT_TTL, args.refresh))
+    rows = load_index(args.lang)
+    if slug not in [r['slug'] for r in rows]:
+        close = suggest(slug, rows)
+        die('unknown slug "%s" (the library is now the %d playbooks; earlier research-report slugs were retired).%s '
+            'Run `grep "<keywords>"` to find the right one.' % (
+                slug, len(rows), ' Did you mean: %s?' % ', '.join(close) if close else ''))
+    path = os.path.join(CACHE_DIR, 'playbooks', args.lang, slug + '.md')
+    meta, body = split_frontmatter(cached_fetch('%s%s%s/index.md' % (BASE, PREFIX[args.lang], slug), path,
+                                                PLAYBOOK_TTL, args.refresh))
     lines = body.split('\n')
     heads = headings(body)
-    page = '%s%s%s/' % (BASE, prefix, slug)
+    page = page_url(slug, args.lang)
     code = 0
 
-    print('%s | %s | %s | %s' % (meta.get('report_no', slug), meta.get('category', ''),
-                                 meta.get('published_at', ''), meta.get('source_basis', '')))
+    print(' | '.join(filter(None, ('Stringers Playbook', meta.get('category'), meta.get('published_at'), slug))))
     if args.full:
         print(body.strip())
     elif args.outline:
@@ -348,7 +391,7 @@ def cmd_read(args):
                     continue
                 covered = end
                 print('\n'.join(lines[start:end]).strip() + '\n')
-    else:  # default digest: intro + key-findings section, then the outline
+    else:  # default digest: title, links and the key-takeaways section, then the outline
         end = section_span(heads, 0, len(lines))[1] if heads else len(lines)
         print('\n'.join(lines[:end]).strip())
         rest = [h for h in heads[1:] if h[1] <= 3]
@@ -356,8 +399,7 @@ def cmd_read(args):
             print('\n---\nMore sections (read one with --section "<keyword>", everything with --full):\n')
             print(outline(rest))
     print('\n---\nWeb page with charts & screenshots (link this in your answer): %s' % page)
-    other = urls(slug)[0 if args.lang == 'en' else 1]
-    print('%s: %s' % ('中文版' if args.lang == 'en' else 'English', other))
+    print('%s: %s' % ('中文版' if args.lang == 'en' else 'English', page_url(slug, other(args.lang))))
     return code
 
 
@@ -366,29 +408,30 @@ def main():
         if hasattr(stream, 'reconfigure'):
             stream.reconfigure(encoding='utf-8', errors='replace')
     ap = argparse.ArgumentParser(
-        description='Search and read the 84 Stringers empirical research reports (zero login).',
-        epilog='Typical use: grep "<keywords>" -> read <slug> -> quote the figures and link the web page.')
+        description='Search and read the 54 Stringers Playbooks for indie app builders (zero login).',
+        epilog='Typical use: grep "<keywords>" -> read <slug> -> answer with its steps and figures, link the web page.')
     sub = ap.add_subparsers(dest='cmd')
 
-    g = sub.add_parser('grep', help='rank reports by keyword / regex over title, slug, category and description')
-    g.add_argument('pattern', help='regex ("周卡|年卡|pricing") or space-separated keywords, case-insensitive')
-    g.add_argument('--cat', help='limit to a category or sub-category (zh or en, substring)')
+    g = sub.add_parser('grep', help='rank playbooks by keyword / regex over title, slug, category and description')
+    g.add_argument('pattern', help='regex ("付费墙|paywall") or space-separated keywords, case-insensitive')
+    g.add_argument('--cat', help='limit to a category (zh or en, substring)')
     g.add_argument('--limit', type=int, default=10, help='max results (default 10)')
     g.set_defaults(func=cmd_grep)
 
-    ls = sub.add_parser('list', help='category overview, or every report in --cat')
-    ls.add_argument('--cat', help='category or sub-category (zh or en, substring)')
+    ls = sub.add_parser('list', help='category overview, or every playbook in --cat')
+    ls.add_argument('--cat', help='category (zh or en, substring)')
     ls.set_defaults(func=cmd_list)
 
-    r = sub.add_parser('read', help='print a report: key findings + outline by default')
+    r = sub.add_parser('read', help='print a playbook: key takeaways + outline by default')
     r.add_argument('slug')
-    r.add_argument('--lang', choices=('zh', 'en'), default='zh', help='report language (default zh)')
     r.add_argument('--section', help='only the section(s) whose heading matches this keyword / regex')
-    r.add_argument('--full', action='store_true', help='the whole report (20-75 KB)')
+    r.add_argument('--full', action='store_true', help='the whole playbook (35-65 KB)')
     r.add_argument('--outline', action='store_true', help='only the section headings')
     r.set_defaults(func=cmd_read)
 
     for p in (g, ls, r):
+        p.add_argument('--lang', choices=('zh', 'en'), default='zh',
+                       help='zh = /playbooks/ (default), en = /en/playbooks/: language of the index, text and links')
         p.add_argument('--refresh', action='store_true', help='ignore the local cache and re-download')
     args = ap.parse_args()
     if not args.cmd:
@@ -398,6 +441,8 @@ def main():
         code = args.func(args)
         sys.stdout.flush()
         return code
+    except FetchError as exc:
+        die(str(exc))
     except BrokenPipeError:  # e.g. `research.py read <slug> --full | head`
         os.dup2(os.open(os.devnull, os.O_WRONLY), sys.stdout.fileno())
         return 0
