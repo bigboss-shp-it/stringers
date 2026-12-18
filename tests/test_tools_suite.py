@@ -55,8 +55,8 @@ class TestToolRouting(unittest.TestCase):
         self.assertLess(self.skill.index('## Routing'), self.skill.index('## Tool Commands'))
         self.assertLess(self.skill.index('## Tool Commands'), self.skill.index('## Non-negotiable restraint'))
 
-    def test_first_two_tools_exist(self):
-        for name in ('preflight', 'paywall'):
+    def test_first_tools_exist(self):
+        for name in ('preflight', 'paywall', 'pricing'):
             self.assertIn(name, tool_names())
 
     def test_every_tool_file_is_routed_and_every_route_resolves(self):
@@ -69,9 +69,9 @@ class TestToolRouting(unittest.TestCase):
 
     def test_routing_covers_slash_commands_and_website_short_instructions(self):
         heading = self.block.splitlines()[0]
-        for trigger in ('`/preflight`', '`/paywall`'):
+        for trigger in ('`/preflight`', '`/paywall`', '`/pricing`'):
             self.assertIn(trigger, heading)
-        for trigger in ('用 Stringers 的 /preflight', 'Use Stringers /paywall', '/stringers preflight'):
+        for trigger in ('用 Stringers 的 /preflight', 'Use Stringers /paywall', '/stringers preflight', '/stringers pricing'):
             self.assertIn(trigger, self.block)
         self.assertIn('(tools/README.md)', self.block)
         self.assertRegex(self.block, r'read that one file')      # load one tool on demand, not the whole folder
@@ -231,6 +231,64 @@ class TestPaywallToolContract(unittest.TestCase):
         self.assertIn('Then wait', ask)
         self.assertIn('overrides the proceed-directly case in `flows.md` Step 4', ask)
         self.assertIn('(preflight.md)', ask)
+
+
+class TestPricingToolContract(unittest.TestCase):
+    def setUp(self):
+        self.text = read(os.path.join(TOOLS, 'pricing.md'))
+
+    def test_reuses_the_paywall_library_and_the_playbook_reader(self):
+        for link in ('(../references/flows.md)', '(../references/research.md)'):
+            self.assertIn(link, self.text)
+        for call in ('curl -s https://stringers.io/flows/index.tsv', 'curl -s https://stringers.io/flows/cards/<slug>.md',
+                     'python3 <skill-dir>/scripts/research.py read subscription-app-pricing-tiers',
+                     'python3 <skill-dir>/scripts/research.py read hard-vs-soft-paywall-placement',
+                     'python3 <skill-dir>/scripts/research.py read subscription-app-real-net-margin'):
+            self.assertIn(call, self.text)
+        self.assertIn('Skip the live API', self.text)      # the zero-login sources are enough; trial quota stays the user's
+
+    def test_steps_come_in_contract_order(self):
+        order = ['## 1. What they sell today', '## 2. Pull the evidence', '## 3. Report', '## 4. Stop and ask',
+                 '## After the user answers']
+        positions = [self.text.index(h) for h in order]
+        self.assertEqual(positions, sorted(positions))
+        self.assertIn('No project:', self.text)             # an idea with no code is a first-class case
+
+    def test_peers_need_real_pricing_and_anchors_are_looked_at(self):
+        self.assertIn('non-empty `pricing`', self.text)
+        self.assertIn('Aim for 5–8', self.text)
+        self.assertIn('`backlash_pct >= 45`', self.text)
+        self.assertIn('visible only on the screen', self.text)
+
+    def test_never_invents_conversion_ltv_or_a_forecast(self):
+        honest = self.text[self.text.index('Keeping the numbers honest'):self.text.index('## 3. Report')]
+        self.assertRegex(honest, r'no conversion rate, retention curve or LTV per plan')
+        self.assertIn('Do not produce one', honest)
+        self.assertIn('revenue projection', honest)
+        self.assertIn('exactly as printed', honest)
+        self.assertIn('not a refund rate', honest)
+        self.assertRegex(honest, r'not as a forecast for this app')
+        self.assertIn('shown with its arithmetic', honest)
+
+    def test_report_gives_a_verdict_per_plan_and_says_what_it_cannot_tell(self):
+        for part in ('**Verdict**', '**What comparable apps charge**', '**Recommended ladder**',
+                     '**Weekly, annual, lifetime: one verdict each**', '**Hard wall or freemium**',
+                     '**What a download is worth**', '**What this does not tell you**', '**Today vs. recommended**',
+                     '`file:line`', 'Reply in the language'):
+            self.assertIn(part, self.text)
+
+    def test_stops_before_any_change_and_keeps_round_two_to_pricing(self):
+        stop = self.text[self.text.index('## 4. Stop and ask'):self.text.index('## After the user answers')]
+        self.assertIn('Then wait', stop)
+        self.assertRegex(stop, r'no file is edited, created or deleted in this turn')
+        after = self.text[self.text.index('## After the user answers'):]
+        for anchor in ('**They want something different**', 'it is their product', '**A partial yes**',
+                       '**With a project**', '**Without a project**', 'write no file unless asked',
+                       'never typed into the UI', 'App Store Connect product table'):
+            self.assertIn(anchor, after)
+        # /pricing does not redesign the paywall or change the wall: that job belongs to /paywall
+        self.assertRegex(after, r'Leave layout, copy, onboarding and the wall type alone')
+        self.assertIn('(paywall.md)', after)
 
 
 FIXTURE = {
