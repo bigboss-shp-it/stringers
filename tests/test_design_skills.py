@@ -165,10 +165,10 @@ class TestSkillRouting(unittest.TestCase):
         self.assertIn('never installs', row)
 
     def test_description_triggers_the_research_track(self):
-        for trigger in ('niches', 'net margin', 'pricing', '研报'):
+        for trigger in ('niches', 'net margin', 'pricing', '指南'):
             self.assertIn(trigger, self.desc)
         row = next(line for line in self.skill.splitlines() if '(references/research.md)' in line)
-        for trigger in ('研报', '净利率', '买断还是订阅', '赛道可行性', '冷启动'):
+        for trigger in ('实战指南', '研报', '付费墙放第几步', '净利率', '买断还是订阅', '赛道可行性', '冷启动'):
             self.assertIn(trigger, row)
 
     def test_description_names_every_track_and_the_restraint_rule(self):
@@ -183,8 +183,10 @@ class TestSkillRouting(unittest.TestCase):
         market = next(i for i, line in enumerate(rows) if '(references/market.md)' in line)
         self.assertLess(research, market)                       # evidence first, live lookups second
         self.assertIn('scripts/research.py grep', rows[research])
-        self.assertIn('https://stringers.io/research/', rows[research])
-        self.assertIn('https://stringers.io/en/research/', rows[research])
+        self.assertIn('54 bilingual **Stringers Playbooks**', rows[research])
+        self.assertIn('https://stringers.io/playbooks/', rows[research])
+        self.assertIn('https://stringers.io/en/playbooks/', rows[research])
+        self.assertNotIn('stringers.io/research/', self.skill)   # retired: now redirects to /playbooks/
         self.assertIn('`market.md`', rows[research])
         self.assertIn('`research.md` first', rows[market])
 
@@ -200,7 +202,9 @@ class TestPublicDocsAndManifests(unittest.TestCase):
             self.assertIn('(%s)' % base, text, name)
             self.assertNotRegex(text, r'(?i)\b[78][ _](pillars|tracks)\b', name)
             self.assertIn('(skills/stringers/references/research.md)', text, name)
-            self.assertIn('(%s)' % base.replace('/skills/', '/research/'), text, name)
+            self.assertIn('(%s)' % base.replace('/skills/', '/playbooks/'), text, name)
+            self.assertNotIn('stringers.io/research/', text, name)
+            self.assertNotRegex(text, r'\b84\b', name)
 
     def test_plugin_and_marketplace_versions_match(self):
         plugin = json.loads(read('.claude-plugin', 'plugin.json'))
