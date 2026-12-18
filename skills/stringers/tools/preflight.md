@@ -65,5 +65,6 @@ Do not edit, create, or delete any file before the answer, and do not start on t
 ## After the user answers
 
 - **Fixes approved** → read [../references/preflight.md](../references/preflight.md) Step 2 and apply only the approved findings with minimal diffs. Re-run the scanner and show the new verdict next to the old one.
+- **A finding they call a false positive** → silence it as they asked, with the comment on that line or `.stringers-preflight.json`; it is their product and their call. If the code seems to contradict the reason they gave, silence it anyway and say what you saw, with file and line, and that the comment quiets the scanner, not the reviewer.
 - **"Prepare the submission" or a pasted rejection** → the same file, Step 3.
 - **The paywall converts badly, not just fails review** → that is a different job: [paywall.md](paywall.md).

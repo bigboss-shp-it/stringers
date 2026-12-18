@@ -67,4 +67,6 @@ End the turn by asking whether to implement the plan, and which parts. Then wait
 
 Once they agree, build per `flows.md` Step 4 — real StoreKit 2 or RevenueCat calls, product ids in config, no stub alerts, no hardcoded prices in the purchase CTA. Extract structure from the benchmarks; never copy their brand, wording, or dark patterns.
 
+A partial yes still means the plan, for that part. If they approve only the paywall screen, that screen gets everything the plan put on it: the price ladder (the tiers offered and the preselected one, so a tier the plan retires is no longer offered), the trial terms, and the compliance floor. Fixing compliance alone and leaving the old pricing in place is a different, smaller job; do that only if it is what they asked for. Leave the parts they held back untouched, and end the reply with what the code does now, where it differs from the plan, which plan items are still open, and what only they can do (create the products in App Store Connect / RevenueCat, supply the Terms and Privacy URLs).
+
 Rebuilding a paywall does not prove it passes App Review. Before submission, run [preflight.md](preflight.md).
