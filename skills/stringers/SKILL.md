@@ -25,14 +25,15 @@ One toolbox for indie mobile app builders — pairing **mobile visual craft** (`
 | **App Store submission preflight**, an App Review rejection, "check for rejection", a pasted rejection / Resolution Center message, 提审检查 / 过审预检 / 被拒审了 | [references/preflight.md](references/preflight.md) | Works zero-login and offline: run the read-only `stringer-preflight` scanner first, fix only approved compliance findings with minimal diffs, then write `REVIEW_NOTES.md` or a calm appeal reply. Optional PreToolUse submit hook. A general question about what gets apps rejected or removed, with no project or rejection message to check, belongs to `research.md`. |
 | Combined (e.g. "find a niche, design its onboarding & paywall, build the first screen with 60fps polish, ship through review, and launch store listing + promo videos") | Load `market.md` → `flows.md` → `design.md` → `motion.md` → `preflight.md` → `aso.md` → `ads.md` | Pull live market & paywall reality first, lock visual craft & motion feel cleanly, run preflight before submission, design high-converting App Store screenshots & ASO metadata, and craft dual-track social + paid promo hooks from the 1,957-item Promo Videos library. |
 
-## Tool Commands (`/preflight`, `/paywall`)
+## Tool Commands (`/preflight`, `/paywall`, `/onboarding`)
 
-When the message names a tool command — `/preflight`, `/paywall` (also `/stringers preflight`, `/stringers paywall`), or a short instruction copied from the website such as "用 Stringers 的 /preflight …" or "Use Stringers /paywall …" — read that one file now and follow it as the contract for this turn, instead of picking a track from the table above. Each tool file names the reference it reuses and says when to open it, so read the tool file first and do not open a reference alongside it. Index: [tools/README.md](tools/README.md).
+When the message names a tool command — `/preflight`, `/paywall`, `/onboarding` (also `/stringers preflight`, `/stringers paywall`, `/stringers onboarding`), or a short instruction copied from the website such as "用 Stringers 的 /preflight …" or "Use Stringers /paywall …" — read that one file now and follow it as the contract for this turn, instead of picking a track from the table above. Each tool file names the reference it reuses and says when to open it, so read the tool file first and do not open a reference alongside it. Index: [tools/README.md](tools/README.md).
 
 | Command | Load | Contract |
 |---|---|---|
 | `/preflight` | [tools/preflight.md](tools/preflight.md) | Run the read-only scanner, report every finding `CRITICAL → HIGH → WARN` with a minimal fix and the 5 manual checks, then wait for the user to pick what to fix. |
 | `/paywall` | [tools/paywall.md](tools/paywall.md) | Read the project's onboarding / paywall code, pull 3 real benchmarks (2 low-backlash earners + 1 high-backlash warning), name 3–5 concrete flaws and a rebuild plan, then ask before coding. |
+| `/onboarding` | [tools/onboarding.md](tools/onboarding.md) | Map the project's first run step by step, pull 3 real pre-paywall flows plus library-wide playbook figures, name 3–6 flaws and a screen-by-screen rebuilt sequence up to the wall, then ask before coding. |
 
 ## Non-negotiable restraint
 

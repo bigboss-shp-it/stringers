@@ -69,7 +69,7 @@ class TestToolRouting(unittest.TestCase):
 
     def test_routing_covers_slash_commands_and_website_short_instructions(self):
         heading = self.block.splitlines()[0]
-        for trigger in ('`/preflight`', '`/paywall`'):
+        for trigger in ('`/preflight`', '`/paywall`', '`/onboarding`'):
             self.assertIn(trigger, heading)
         for trigger in ('用 Stringers 的 /preflight', 'Use Stringers /paywall', '/stringers preflight'):
             self.assertIn(trigger, self.block)
@@ -106,7 +106,8 @@ class TestNoAlwaysOnBloat(unittest.TestCase):
     def test_description_does_not_carry_the_tool_commands(self):
         desc = re.search(r'^description: "(.*)"$', read(os.path.join(SKILL, 'SKILL.md')), re.M).group(1)
         for name in tool_names():
-            self.assertNotIn('/' + name, desc)
+            # a slash command, not a word joined by a slash ("paywalls/onboarding" is the track list, and stays)
+            self.assertNotRegex(desc, r'(?<!\w)/%s\b' % name)
 
     def test_tool_files_are_between_60_and_110_lines_and_small(self):
         for name in tool_names():
@@ -230,6 +231,71 @@ class TestPaywallToolContract(unittest.TestCase):
         ask = self.text[self.text.index('## 4. Ask before touching code'):]
         self.assertIn('Then wait', ask)
         self.assertIn('overrides the proceed-directly case in `flows.md` Step 4', ask)
+        self.assertIn('(preflight.md)', ask)
+
+
+class TestOnboardingToolContract(unittest.TestCase):
+    def setUp(self):
+        self.text = read(os.path.join(TOOLS, 'onboarding.md'))
+
+    def test_is_routed_by_slash_command_and_stringers_prefix(self):
+        block = routing_block()
+        self.assertIn('`/onboarding`', block.splitlines()[0])
+        self.assertIn('/stringers onboarding', block)
+
+    def test_reuses_the_flows_library_and_the_bundled_playbook_reader(self):
+        self.assertIn('(../references/flows.md)', self.text)
+        for url in ('curl -s https://stringers.io/flows/index.tsv', 'curl -s https://stringers.io/flows/cards/<slug>.md',
+                    'https://stringers.io/flows/img/<slug>/<NN>.jpg'):
+            self.assertIn(url, self.text)
+        slugs = re.findall(r'python3 <skill-dir>/scripts/research\.py read ([a-z0-9-]+)', self.text)
+        self.assertEqual(slugs, ['onboarding-first-60-seconds', 'quiz-onboarding-length-guide',
+                                 'permission-rating-prompt-timing', 'guest-first-vs-login-onboarding'])
+        self.assertIn('go on and say the library-wide figures were unavailable', self.text)   # a renamed slug is not fatal
+
+    def test_steps_come_in_contract_order(self):
+        order = ["## 1. Map the project's first run", '## 2. Pull the evidence', '## 3. Report',
+                 '## 4. Ask before touching code']
+        positions = [self.text.index(h) for h in order]
+        self.assertEqual(positions, sorted(positions))
+
+    def test_the_first_run_is_mapped_in_the_library_stage_vocabulary(self):
+        first = self.text[self.text.index('## 1.'):self.text.index('## 2.')]
+        for stage in ('`Hook`', '`Onboarding`', '`Proof & Value`', '`Plan Ritual`', '`Permission`', '`Account`',
+                      '`Early Rating`', '`Paywall`', '`Home`'):
+            self.assertIn(stage, first)
+        for probe in ('each system permission', 'the account step', 'each question', 'every claim',
+                      'a result of their own', '`file:line`'):
+            self.assertIn(probe, first)
+
+    def test_stops_at_the_wall_and_hands_the_paywall_to_its_own_tool(self):
+        self.assertIn('belongs to [paywall.md](paywall.md)', self.text)
+        self.assertIn('The last row is the wall, unchanged', self.text)
+        self.assertRegex(self.text, r'never its plans, prices, copy or purchase calls')
+        for own in ('**Price ladder**', '**Trial terms**'):          # those parts of the report are /paywall's
+            self.assertNotIn(own, self.text)
+
+    def test_benchmarks_and_honesty_limits(self):
+        self.assertIn('**Two structure benchmarks**', self.text)
+        self.assertIn('`main_paywall` filled', self.text)
+        self.assertIn('**One contrast**', self.text)
+        self.assertIn('write "not captured", do not call the app free', self.text)
+        self.assertIn('not a score for onboarding quality', self.text)
+        self.assertIn('no retention, completion or per-screen drop-off data', self.text)
+        self.assertIn('Use only screenshot URLs that appear in a card', self.text)
+
+    def test_report_parts(self):
+        for part in ('**Your first run today**', '**Benchmarks**', '**Flaws in this project**',
+                     '**Rebuilt sequence**', 'Reply in the language'):
+            self.assertIn(part, self.text)
+
+    def test_asks_before_touching_code_and_builds_only_what_was_approved(self):
+        ask = self.text[self.text.index('## 4. Ask before touching code'):]
+        self.assertIn('Then wait', ask)
+        self.assertIn('build only what they approved', ask)
+        for rule in ('**They disagree with an item**', '**Permissions**', '**Questions**', '**Claims**',
+                     '**Loading screen**', '**The wall**'):
+            self.assertIn(rule, ask)
         self.assertIn('(preflight.md)', ask)
 
 
