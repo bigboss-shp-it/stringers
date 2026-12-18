@@ -55,8 +55,8 @@ class TestToolRouting(unittest.TestCase):
         self.assertLess(self.skill.index('## Routing'), self.skill.index('## Tool Commands'))
         self.assertLess(self.skill.index('## Tool Commands'), self.skill.index('## Non-negotiable restraint'))
 
-    def test_first_two_tools_exist(self):
-        for name in ('preflight', 'paywall'):
+    def test_first_tools_exist(self):
+        for name in ('preflight', 'paywall', 'review-notes'):
             self.assertIn(name, tool_names())
 
     def test_every_tool_file_is_routed_and_every_route_resolves(self):
@@ -69,7 +69,7 @@ class TestToolRouting(unittest.TestCase):
 
     def test_routing_covers_slash_commands_and_website_short_instructions(self):
         heading = self.block.splitlines()[0]
-        for trigger in ('`/preflight`', '`/paywall`'):
+        for trigger in ('`/preflight`', '`/paywall`', '`/review-notes`'):
             self.assertIn(trigger, heading)
         for trigger in ('用 Stringers 的 /preflight', 'Use Stringers /paywall', '/stringers preflight'):
             self.assertIn(trigger, self.block)
@@ -231,6 +231,53 @@ class TestPaywallToolContract(unittest.TestCase):
         self.assertIn('Then wait', ask)
         self.assertIn('overrides the proceed-directly case in `flows.md` Step 4', ask)
         self.assertIn('(preflight.md)', ask)
+
+
+class TestReviewNotesToolContract(unittest.TestCase):
+    def setUp(self):
+        self.text = read(os.path.join(TOOLS, 'review-notes.md'))
+        self.reference = read(os.path.join(SKILL, 'references', 'preflight.md'))
+
+    def test_reuses_step_3_of_the_preflight_track_and_the_bundled_scanner(self):
+        self.assertIn('(../references/preflight.md)', self.text)
+        self.assertIn('Step 3', self.text)
+        self.assertIn('python3 <skill-dir>/scripts/stringer-preflight .', self.text)
+        self.assertIn('--metadata', self.text)
+        self.assertIn('(preflight.md)', self.text)            # blockers are handed to /preflight, not fixed here
+
+    def test_template_and_credential_rule_stay_in_the_reference(self):
+        # The seven headings and the placeholder rule have one home. The tool points at them.
+        for heading in ('## What the app does', '## Test account', '## How to reach each feature', '## Permissions',
+                        '## Purchases & subscriptions', '## AI & third-party data', '## Anything unusual'):
+            self.assertIn(heading, self.reference)
+            self.assertNotIn(heading, self.text)
+        for placeholder in ('<DEMO_ACCOUNT_EMAIL>', '<DEMO_ACCOUNT_PASSWORD>'):
+            self.assertIn(placeholder, self.reference)
+            self.assertNotIn(placeholder, self.text)
+        self.assertIn('Demo credentials are placeholders, always', self.text)
+
+    def test_writes_exactly_one_file_in_the_first_turn_and_proves_it(self):
+        intro = self.text[:self.text.index('## 1.')]
+        self.assertIn('writes `REVIEW_NOTES.md` in the first turn', intro)
+        self.assertIn('nothing else', intro)
+        self.assertGreaterEqual(self.text.count('git status --porcelain'), 2)      # round 1 and every later round
+        order = ['## 1. Read what a reviewer will touch', '## 2. Write `REVIEW_NOTES.md`', '## 3. Reply',
+                 '## After the user answers']
+        positions = [self.text.index(h) for h in order]
+        self.assertEqual(positions, sorted(positions))
+
+    def test_every_statement_comes_from_the_code_and_unknowns_stay_open(self):
+        for anchor in ('**Only what the code shows.**', '`TODO(you): <the exact question>`', 'plausible guess',
+                       '**Missing things are not papered over.**', 'Only you can fill these in',
+                       'What the notes cannot fix', 'Reply in the language', 'in English'):
+            self.assertIn(anchor, self.text)
+
+    def test_later_turns_cover_facts_rewrites_and_disagreement_without_touching_code(self):
+        after = self.text[self.text.index('## After the user answers'):]
+        for anchor in ('They supply facts', 'the placeholders stay', 'They ask for a rewrite',
+                       'They disagree with something the code shows', 'with file and line',
+                       'They ask to fix a blocker', 'changes `REVIEW_NOTES.md` only'):
+            self.assertIn(anchor, after)
 
 
 FIXTURE = {
