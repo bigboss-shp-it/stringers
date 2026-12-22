@@ -18,7 +18,7 @@
 <br/>
 
 <a href="https://stringers.io/en/styles/">
-  <img src="brand/png/readme-hero.png" alt="Stringers — 300+ iOS UI Styles, 100 60fps Motions, 166 Paywall Flows, 814 Winning Video Ads, App Store Preflight & 520k-App Intelligence" width="100%" />
+  <img src="brand/png/readme-hero.png" alt="Stringers — 300+ iOS UI Styles, 100 60fps Motions, 160 Paywall Flows, 814 Winning Video Ads, App Store Preflight & 520k-App Intelligence" width="100%" />
 </a>
 
 </div>
@@ -58,7 +58,7 @@ Coding agents already write code fast — what they lack is **real-device mobile
 ```text
   01 DISCOVER          02 DESIGN            03 MOTION            04 CONVERT
 ┌──────────────┐    ┌──────────────┐    ┌──────────────┐    ┌──────────────┐
-│  520k Apps   │    │  300+ iOS    │    │  100 60fps   │    │ 166 iPhone   │
+│  520k Apps   │    │  300+ iOS    │    │  100 60fps   │    │ 160 iPhone   │
 │  430+ Niches │───▶│  UI Styles   │───▶│  SwiftUI &   │───▶│  Paywalls ×  │
 │ 12.4M Reviews│    │  DESIGN.md   │    │ Expo Motions │    │  Backlash %  │
 └──────────────┘    └──────────────┘    └──────────────┘    └──────┬───────┘
@@ -82,7 +82,7 @@ Coding agents already write code fast — what they lack is **real-device mobile
 |---|---|---|---|
 | **Mobile UI Styles** | 300+ iOS Simulator-rendered design systems (`DESIGN.md` + 4-screen strips + `?pick=` board + anti-AI-slop craft floor) for SwiftUI, Expo, RN & Flutter | 100% free via Skill | [Browse 300+ Styles](https://stringers.io/en/styles/) |
 | **60fps Mobile Motions** | 100 on-device 60fps micro-interactions, spring physics, shaders & AI orbs (100 SwiftUI · 97 Expo · 66 interactive playable) | 100% free via Skill (`index.tsv` + source) | [Play 100 Motions](https://stringers.io/en/motion/) |
-| **Onboarding & Paywalls** | 166+ real iPhone-captured flows (1,757+ screens) paired with monthly revenue, ad activity, App Store **billing-backlash %** & objective `FLOW.md` | 100% free via Skill | [Inspect 166 Flows](https://stringers.io/en/flows/) |
+| **Onboarding & Paywalls** | 160 real iPhone-captured flows (1,709 screens) paired with monthly revenue, ad activity, App Store **billing-backlash %** & objective `FLOW.md` | 100% free via Skill | [Inspect 160 Flows](https://stringers.io/en/flows/) |
 | **Promo Videos (Social + Ads)** | 1,140 viral TikTok & Reels posts (964 videos + 176 photo carousels from earning new apps) + 817 evergreen Meta video ads (60–865d live), all with deep `.md` teardowns & raw media | 100% free via Skill | [Study 1,957 Clips](https://stringers.io/en/ads/) |
 | **Store Listing & ASO** | 1,000 top-earning US non-game iOS storefronts across 24 categories: real 30-char Titles/Subtitles, 6.5"–6.9" screenshot galleries, `.md` teardowns, 22 conversion patterns, `?pick=` direction board & `1290×2796` rendering | 100% free via Skill | [Explore 1,000 Storefronts](https://stringers.io/en/aso/) |
 | **App Store Preflight** | Deterministic zero-dependency Python scanner (`stringer-preflight`): 26 rejection rules, `file:line` + Apple guideline + PreToolUse submit hook | 100% free & offline | [Preflight Docs](https://stringers.io/en/preflight/) |
@@ -172,7 +172,7 @@ Single-file, brand-neutral motion components verified at 60fps on real devices �
   <a href="https://stringers.io/en/motion/"><strong>Play & copy all 100 60fps motions →</strong></a>
 </p>
 
-### 3 · 166 Real iPhone Paywalls × Billing-Backlash %
+### 3 · 160 Real iPhone Paywalls × Billing-Backlash %
 
 Never copy a high-revenue paywall blindly. Stringers pairs real-device captured onboarding & paywall screens with **estimated monthly revenue** AND **App Store Billing-Backlash %** (the share of 1–2★ reviews complaining about paywalls or surprise charges) — so your AI studies what earns *without* triggering 1★ review bombs.
 
@@ -198,7 +198,7 @@ Never copy a high-revenue paywall blindly. Stringers pairs real-device captured 
 </table>
 
 <p align="center">
-  <a href="https://stringers.io/en/flows/"><strong>Browse all 166 real paywalls & FLOW.md sheets →</strong></a>
+  <a href="https://stringers.io/en/flows/"><strong>Browse all 160 real paywalls & FLOW.md sheets →</strong></a>
   &nbsp;·&nbsp;
   <a href="https://stringers.io/en/ads/"><strong>Study 1,140 viral social posts + 817 evergreen ads →</strong></a>
 </p>
@@ -265,7 +265,7 @@ All 23 tools are read-only queries against the live Stringers database (18 work 
 
 | Tool | Access | What it does |
 |---|:---:|---|
-| `search_flows` | Trial | Search 166+ real iPhone-captured Onboarding & Paywall flows by niche, revenue, exit offer, trial timeline, or early rating prompt (includes paywall-backlash %) |
+| `search_flows` | Trial | Search 160 real iPhone-captured Onboarding & Paywall flows by niche, revenue, exit offer, trial timeline, or early rating prompt (includes paywall-backlash %) |
 | `get_flow` | Trial | Objective `FLOW.md` fact sheet for one app (revenue + backlash % + sample 1★ quote + screen-by-screen copy table + full-res screenshot URLs) |
 | `search_ad_plays` | Trial | Search 1,140 viral TikTok/Reels social posts (videos & carousels) and 817 evergreen Meta ads by track, category, source, or format |
 | `get_ad_teardown` | Trial | Frame-by-frame teardown of one winning video ad |
@@ -280,7 +280,7 @@ All 23 tools are read-only queries against the live Stringers database (18 work 
 | `get_app` | Trial | Single-app dossier with optional `sections` (`reviews`, `charts`, `release_notes`, `ads`, `research`, `description`, `developer`, `daily`, `wave`, `all`); live Apple + Meta ad check (`check_ads=true` with API Key) |
 | `feed` | Trial | Daily breakout apps with root-cause investigations (`day`, `q`, `slug`) |
 | `plays` | Trial | Distilled acquisition, cold-start, and monetization playbooks (`id`, `q`, `case_q`, `case_key`) |
-| `search_styles` | Trial | Search 301 curated mobile app UI styles and 300 brand-inspired `DESIGN.md` files (color tokens, typography, components, reference screens) |
+| `search_styles` | Trial | Search 300+ curated mobile app UI styles and 300 brand-inspired `DESIGN.md` files (color tokens, typography, components, reference screens) |
 | `search_motions` | Trial | Search 100 real-device 60fps interaction motions with runnable SwiftUI / Expo (Reanimated) source |
 | `search_preflight` | Trial | Search the 26 high-frequency App Store rejection rules and their fixes, plus the 5 manual pre-submission checks |
 | `get_reviews` | API Key | Batch real user reviews & star distribution for 1–10 apps (12.41M reviews indexed) to surface shared 1–2★ pain points |
@@ -353,7 +353,7 @@ This repository is the public access layer (docs, Claude Code plugin, Agent Skil
 - [`skills/stringers/SKILL.md`](skills/stringers/SKILL.md) — unified 9-track routing skill:
   - [`references/design.md`](skills/stringers/references/design.md), [`craft-floor.md`](skills/stringers/references/craft-floor.md), [`mobile-stacks.md`](skills/stringers/references/mobile-stacks.md) — mobile UI design
   - [`references/motion.md`](skills/stringers/references/motion.md) — 100 on-device 60fps SwiftUI & Expo motions
-  - [`references/flows.md`](skills/stringers/references/flows.md) — 166+ real onboarding & paywall teardowns
+  - [`references/flows.md`](skills/stringers/references/flows.md) — 160 real onboarding & paywall teardowns
   - [`references/ads.md`](skills/stringers/references/ads.md) — 1,140 viral social posts (videos & carousels) + 817 evergreen Meta video ads
   - [`references/aso.md`](skills/stringers/references/aso.md) — 1,000 top-earning iOS storefronts, 22 conversion patterns & `1290×2796` screenshot rendering
   - [`references/research.md`](skills/stringers/references/research.md) — 54 hands-on Stringers Playbooks + [`scripts/research.py`](skills/stringers/scripts/research.py) (`grep` the 7-column index, `read` a playbook)

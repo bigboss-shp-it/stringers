@@ -2,7 +2,7 @@
 
 Use this track when the user wants to design, redesign, benchmark, or implement a mobile app **onboarding flow**, **subscription paywall**, **pricing tiers**, **trial timeline**, **exit-intent offer**, or **pre-paywall permission / rating sequence**.
 
-All references in this library (166+ earning apps, 1,757+ real iPhone screens) pair **real-device captured sequences** with **verified monthly revenue**, **ad activity**, and **App Store Paywall Backlash %** (`backlash_pct`: the percentage of 1–2★ App Store reviews complaining about paywalls, forced trials, or surprise charges) — delivered as **objective `FLOW.md` fact sheets** (verbatim UI copy + full-resolution screenshot URLs, zero subjective filler).
+All references in this library (160 earning apps, 1,709 real iPhone screens) pair **real-device captured sequences** with **verified monthly revenue**, **ad activity**, and **App Store Paywall Backlash %** (`backlash_pct`: the percentage of 1–2★ App Store reviews complaining about paywalls, forced trials, or surprise charges) — delivered as **objective `FLOW.md` fact sheets** (verbatim UI copy + full-resolution screenshot URLs, zero subjective filler).
 
 ## Step 1 — Pull 2–3 real revenue & backlash benchmarks (works zero-login!)
 

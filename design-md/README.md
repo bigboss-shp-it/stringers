@@ -2,7 +2,7 @@
 
 A curated collection of **300 iconic brand design systems** ([Interactive Gallery → stringers.io/brands](https://stringers.io/en/brands/)) written as agent-ready `DESIGN.md` specifications — complete with color tokens, typography scale, layout geometry, surface hierarchy, and do/don't guardrails for **Claude Code**, **Cursor**, **Codex**, and **Antigravity**.
 
-> **Note:** These files live outside `skills/stringers/` so installing the Stringers Agent Skill (`npx skills add komako-workshop/stringers`) stays lightweight and focused on the 301 original commercial UI styles.
+> **Note:** These files live outside `skills/stringers/` so installing the Stringers Agent Skill (`npx skills add komako-workshop/stringers`) stays lightweight and focused on the 300+ original commercial UI styles.
 
 ## Quick Usage
 
